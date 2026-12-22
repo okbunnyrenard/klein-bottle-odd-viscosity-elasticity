@@ -1,7 +1,10 @@
 # Can One Hear a Klein Bottle? Stiefel–Whitney Obstruction, Boundaryless Chiral Waveguides, Sub-EP Odd Elasticity, and Chiral Acoustic Horizons
 
-**Research draft (December 2026) — Open for expert scrutiny**
+[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.25508509.svg)](https://doi.org/10.5281/zenodo.25508509)
 
+**Research draft (18 pages, December 2026) — Open for expert scrutiny**
+
+- **Archived preprint (Zenodo DOI):** [`10.5281/zenodo.25508510`](https://doi.org/10.5281/zenodo.25508510) (all versions: [`10.5281/zenodo.25508509`](https://doi.org/10.5281/zenodo.25508509))
 - **Manuscript (PDF):** [`klein_odd_viscosity.pdf`](klein_odd_viscosity.pdf)
 - **LaTeX source:** [`klein_odd_viscosity.tex`](klein_odd_viscosity.tex) (requires [`notes.sty`](notes.sty) and [`figures/`](figures/))
 - **Verification & figure-generation script:** [`klein_odd_viscosity.py`](klein_odd_viscosity.py)
