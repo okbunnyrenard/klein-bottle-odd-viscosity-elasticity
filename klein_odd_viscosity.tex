@@ -1,0 +1,675 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage{notes}
+\newcommand{\shorttitle}{Can one hear a Klein bottle?}
+\hypersetup{
+  pdfauthor={},
+  pdftitle={Can One Hear a Klein Bottle? Stiefel--Whitney Obstruction, Boundaryless Chiral Waveguides, Sub-EP Odd Elasticity, and Chiral Acoustic Horizons},
+  pdfsubject={Mathematical Physics; Active Fluids; Odd Elasticity; Analog Gravity},
+  pdfcreator={},
+  pdfproducer={}
+}
+\newcommand{\R}{\mathbb R}
+\newcommand{\C}{\mathbb C}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\T}{\mathbb T}
+\newcommand{\K}{\mathbb K}
+\newcommand{\HH}{\mathcal H}
+\newcommand{\OO}{\mathcal O}
+\newcommand{\RR}{\mathcal R}
+\newcommand{\PD}{\mathrm{PD}}
+\newcommand{\sgn}{\operatorname{sgn}}
+\newcommand{\dd}{\,d}
+
+\begin{document}
+\worktitle{Can One Hear a Klein Bottle?}{Stiefel--Whitney obstruction, boundaryless chiral waveguides, sub-EP odd elasticity, and chiral acoustic horizons}
+
+\aside{\textbf{Abstract.} Mark Kac asked whether the scalar Laplacian spectrum determines the shape of a planar drum; here we ask whether parity-breaking continuous media can distinguish \emph{non-orientability} on equal-area locally flat closed surfaces. Placing two-dimensional rotating odd-viscous fluids, non-reciprocal odd-elastic solids, and transonic acoustic flows on the real-space flat Klein bottle $\K^2$ ($w_1(\K^2)\neq 0$, $\partial\K^2=\emptyset$) and comparing them head-to-head against equal-area flat tori $\T^2$ ($w_1(\T^2)=0$), we establish three analytical and numerical results:
+\begin{enumerate}
+\item \textbf{Stiefel--Whitney obstruction and boundaryless chiral waveguides.} Pseudoscalar moduli (odd viscosity $\nu_o$, Coriolis parameter $f$, and odd shear modulus $K^o$) are sections of the orientation line bundle $\OO_\Sigma$ and must change sign along a non-trivial $\Z_2$ $1$-cycle $\Gamma\sim\PD(w_1(\Sigma))$. Meanwhile, the covariant stress divergence $\partial_j\sigma_{ij}^{\mathrm{odd}}$ preserves exact Hermiticity ($\HH^\dagger=\HH$, zero mechanical dissipation) for arbitrary smooth $\nu_o(x)$ while generating a diagonal gradient drift $-k_y\nu_o'(x)I_2$. On equal-area $12\times 12$ drums, uniform $\T^2$ is silent in the chiral gap window $(0.35,2.48)$ ($0$ modes), single-seam $\K^2_V$ hosts $12$ converged unidirectional modes ($100\%$ $v_g>0$, net chirality $+12$, $\mathrm{tail\_frac}\le 4.32\times 10^{-9}$, with $4$ singular critical-layer artifacts cleanly separated), and twin-seam $\T^2_{\mathrm{2\text{-}seam}}$ hosts $24$ paired modes ($+12/-12$, net $0$). Flipping $f_0\nu_0$ realizes anomalous bulk--edge correspondence ($|\Delta C_+|=4$ vs.\ $0$); horizontal M\"obius seams $\K^2_H$ split integer Kelvin ($k_x=2\pi n/L_x$, $4$ modes) from half-integer $\pi$-flux Yanai ($k_x=2\pi(n+\tfrac12)/L_x$, $5$ modes); and 2D pseudospectral RK4 obstacle scattering yields $T=99.62\%$, $R=0.38\%$ vs.\ $R=43.56\%$ in a matched refractive control ($115.3\times$ backscatter energy suppression).
+\item \textbf{Three-phase non-reciprocal odd elasticity and mandatory EP double-walls.} On $\K^2$ with $K^o(x)=K^o_0\cos(\pi x/L_x)$ ($B=2.0$, $\mu=1.0$, bulk $\mathrm{EP}_2$ at $B/2=1.0$), the elastodynamic spectrum exhibits a passive sanctuary ($0\le K^o_0<0.20538$), a conditional undamped ($\gamma=0$), $m=1$ sub-EP seam-gradient $PT$-breaking phase starting at $K^o_{\mathrm{seam}}=0.20538$ ($4.87\times$ below $B/2$, suppressed to $1.0147$ under damping $\gamma=0.40$), and super-EP active bulk engines ($K^o_0>B/2$) expelled outside mandatory real-space EP double-walls $x_{\mathrm{EP}}^\pm$ ($94.48\%$ bulk energy at $K^o_0=1.65$).
+\item \textbf{Tabletop chiral acoustic horizon audit.} Boosting the covariant $3\times 3$ odd-viscous operator with transonic flow $\mathbf{u}_0=(-v_0(x),0)$ gives the exact cubic dispersion $W[(W+\delta)^2-\Omega_k^2]-c_s^2 k^2(W+\delta)=0$ with Hellmann--Feynman equipartition slope $-1/2$. Evaluated on the self-consistent Klein chiral flank $x_H=L_x/4$ under the local-gradient WKB approximation, 1D ($k_y=0$) Hawking emission has identically zero parity asymmetry ($0.0$) and UV cutoff $\omega_{\max}=1.2057$, high-$k_y=\pm 1.50$ windows close completely, and no propagating acoustic ergoregion exists (actual $|\nu_o'|$ is $1.22\%$ of the $3.0370\,c_s$ threshold), whereas the open oblique window $k_y=\pm 0.40$ yields a $1.38\times$ ($1.3813$) chiral Hawking flux ratio at $\omega=0.45$ via upper-half-plane Cauchy-contour WKB quadrature.
+\end{enumerate}}
+
+\heading{1 \quad Introduction and relation to momentum-space Klein bottles}
+In his celebrated spectral-geometry essay, Kac [1] asked whether one can hear the shape of a planar drum from the Dirichlet eigenvalues of the scalar Laplacian, and Gordon, Webb, and Wolpert [2] showed that the general answer is negative by constructing non-congruent isospectral domains. On closed locally flat two-manifolds of identical area and Euclidean metric---such as the flat torus $\T^2$ and the flat Klein bottle $\K^2$---the scalar Laplacian carries no intrinsic orientation coupling: it can detect non-orientability only indirectly through subtle multiplicity shifts among high-lying parity sectors, never through an isolated low-frequency spectral band or directional transport asymmetry.
+
+Parity- and time-reversal-breaking continuous media alter this picture fundamentally. In two-dimensional rotating shallow-water flows, magnetized electron fluids, and chiral active matter, dissipationless \emph{odd} (or Hall) viscosity $\nu_o$ [3,5,10] and active non-reciprocal \emph{odd elasticity} $K^o$ [8,9,10] enter the constitutive stress--strain relation through the two-dimensional Levi-Civita tensor $\epsilon_{ij}$. Because $\epsilon_{ij}$ is a pseudotensor that reverses sign under orientation-reversing isometries, placing such media on a closed non-orientable surface forces a global topological obstruction governed by the first Stiefel--Whitney class $w_1(\Sigma)\in H^1(\Sigma;\Z_2)$. The spectral and dynamical consequences are immediate, macroscopic, and unmistakable even deep inside the bulk spectral gap.
+
+\subhead{Contrast with momentum-space Brillouin Klein bottles}
+A prominent recent body of work in topological acoustics and condensed-matter physics realizes Klein-bottle topology in \emph{momentum space}---the \emph{Brillouin Klein bottle} and three-dimensional \emph{Brillouin Klein space}---by threading $\Z_2$ artificial gauge fields (hopping signs $\pm 1$) through orientable real-space crystal lattices [11,12,13,14]. In those lattice systems, projective symmetry algebras enforce momentum-space glide reflections that fold the Brillouin zone into a non-orientable manifold: Chen, Yang, and Zhao [11] replaced the integer Chern number by a $\Z_2$ invariant on the Brillouin Klein bottle; Tao et al.\ [12] and Zhu et al.\ [13] realized higher-order hinge and twisted surface modes in 3D acoustic crystals with Brillouin Klein-space symmetry; and Wang, Zhang, Zhang, Tong, and Qiu [14] demonstrated anomalous non-annihilating collisions of exceptional points (EPs) on a momentum-space Brillouin Klein bottle in a two-band non-Hermitian acoustic lattice, where pairwise-created EPs coalesce into non-defective vortex points rather than annihilating.
+
+Our work addresses the structurally complementary setting: \emph{real-space} flat Klein-bottle manifolds $\K^2$ ($w_1(\K^2)\neq 0$, $\partial\K^2=\emptyset$) supporting continuous active-fluid, odd-elastic, and transonic acoustic partial differential equations. Here the non-orientable topology acts directly on real-space transport coefficients rather than on Bloch wavevectors, requiring no underlying lattice periodicity or crystal boundary. Table~\ref{tab:contrast} summarizes the architectural contrast between the two paradigms.
+
+\begin{table}[htbp]
+\centering
+\footnotesize
+\setlength{\tabcolsep}{5pt}
+\begin{tabular}{@{} >{\raggedright\arraybackslash}p{2.7cm} >{\raggedright\arraybackslash}p{6.0cm} >{\raggedright\arraybackslash}p{6.3cm} @{}}
+\toprule
+\textbf{Feature} & \textbf{Brillouin Klein bottle [11--14]} & \textbf{Real-space flat $\K^2$ continuum (this work)} \\
+\midrule
+Non-orientable space & Momentum space (Brillouin zone under $\Z_2$ gauge fields on orientable lattices) & Physical real-space manifold $\K^2=\R^2/\Gamma_K$ ($\partial\K^2=\emptyset$) \\
+Topological mechanism & Projective crystal symmetry algebra; momentum-space glide; $\Z_2$ band invariant & First Stiefel--Whitney obstruction $w_1(\K^2)\neq 0$ on $\OO_{\K^2}$-valued pseudoscalar moduli \\
+Topological modes & Twisted edge, hinge, or surface states localized on finite crystal boundaries [11--13] & Boundaryless unpaired chiral seam waveguides ($\mathrm{net}=+12$) and M\"obius $\pi$-flux Yanai combs \\
+Non-Hermitian EPs & Momentum-space anomalous EP collisions (braided EPs $\to$ vortex points) [14] & Real-space sub-EP seam-gradient onset ($0.2054$) and forced EP double-walls $x_{\mathrm{EP}}^\pm$ \\
+Wave transport / horizons & Lattice band topology and Bloch-band scattering & Unidirectional continuum barrier transmission ($115.3\times$) and oblique acoustic horizons ($1.38\times$) \\
+\bottomrule
+\end{tabular}
+\caption{Structural contrast between momentum-space Brillouin Klein-bottle crystals [11--14] and the real-space non-orientable continuum PDEs investigated here.}
+\label{tab:contrast}
+\end{table}
+
+\subhead{Organization}
+Section~2 fixes the flat Klein-bottle geometry, derives the covariant odd-viscous Hamiltonian, proves exact Hermiticity and gradient-drift generation (Proposition~\ref{prop:herm}), and verifies the bulk spin-$1$ Chern invariant. Section~3 proves Theorem~\ref{thm:sw} on the Stiefel--Whitney obstruction, unpaired vs.\ paired chiral spectra, anomalous bulk--edge correspondence, and horizontal M\"obius $\pi$-flux quantization, backed by complete Nyquist-free Galerkin tables. Section~4 proves skew-adjoint energy conservation and glide equivariance for our 2D pseudospectral RK4 solver and quantifies $115.3\times$ obstacle backscatter suppression. Section~5 proves Theorem~\ref{thm:ep} on three-phase non-reciprocal odd elasticity and mandatory real-space EP double-walls, stating both damping and non-uniqueness qualifications explicitly. Section~6 proves Theorem~\ref{thm:horizon} on the exact $3\times 3$ cubic dispersive acoustic horizon placed self-consistently on the Klein chiral flank $x_H=L_x/4$. Section~7 compiles experimental platforms, explicit scope boundaries, a verification/reproducibility audit table, our priority screen, and our provenance disclosure.
+
+\heading{2 \quad Flat Klein-bottle geometry and covariant odd-viscous hydrodynamics}
+Let $\K^2=\R^2/\Gamma_K$ denote the flat Klein bottle of fundamental domain $\Omega_K=[0,L_x)\times[0,L_y)$ and Euclidean metric $g_{ij}=\delta_{ij}$, generated by the orientation-preserving vertical translation $T_y$ and orientation-reversing horizontal glide reflection $G_x$:
+\begin{equation}\label{eq:deck}
+  T_y:(x,y)\mapsto(x,y+L_y),\qquad
+  G_x:(x,y)\mapsto(x+L_x,L_y-y),\qquad
+  \det dG_x = -1.
+\end{equation}
+The deck relations satisfy $G_x T_y = T_y^{-1} G_x$, so the index-$2$ orientation-preserving subgroup $\Gamma_K^+=\langle G_x^2, T_y\rangle$ generates the orientable double cover
+\[
+  \widetilde{\T}^2 = \R^2 / (2L_x\Z \times L_y\Z), \qquad \pi:\widetilde{\T}^2\to\K^2,
+\]
+with covering involution $G_x:\widetilde{\T}^2\to\widetilde{\T}^2$ satisfying $G_x^2=\mathrm{id}$ on $\widetilde{\T}^2$. Smooth fields on $\K^2$ are in canonical one-to-one correspondence with $G_x$-equivariant smooth fields on $\widetilde{\T}^2$. Throughout Sections~2--5 we compare $\K^2$ directly against the equal-area flat torus $\T^2=\R^2/(L_x\Z\times L_y\Z)$, which has identical Euclidean area $L_x L_y$ and vanishing first Stiefel--Whitney class $w_1(\T^2)=0$.
+
+\subhead{Covariant odd-viscous linearized hydrodynamics}
+Consider a two-dimensional linearized compressible rotating fluid with normalized density (or shallow-water height) perturbation $\phi=c_s\delta\rho/\rho_0$, velocity field $\mathbf{u}=(u_x,u_y)$, sound speed $c_s>0$, spatially varying Coriolis parameter $f(x,y)$, and spatially varying kinematic odd viscosity $\nu_o(x,y)$:
+\begin{equation}\label{eq:fluid_pde}
+  \partial_t\phi + c_s\nabla\cdot\mathbf{u} = 0, \qquad
+  \partial_t u_i + c_s\partial_i\phi = f(x,y)\,\epsilon_{ij}u_j + \partial_j\sigma_{ij}^{\mathrm{odd}},
+\end{equation}
+where $\epsilon_{12}=+1$, $\epsilon_{21}=-1$, $e_{ij}=\tfrac12(\partial_i u_j+\partial_j u_i)$ is the symmetric strain-rate tensor, and the covariant symmetric odd-viscous stress tensor [3,5,10] is
+\begin{equation}\label{eq:odd_stress}
+  \sigma_{ij}^{\mathrm{odd}} = \nu_o(x,y)\big(\epsilon_{ik}e_{kj}+\epsilon_{jk}e_{ki}\big),
+\end{equation}
+whose Cartesian components read explicitly
+\begin{equation}\label{eq:odd_stress_comp}
+  \sigma_{11}^{\mathrm{odd}} = -\sigma_{22}^{\mathrm{odd}} = \nu_o(\partial_x u_y + \partial_y u_x),\qquad
+  \sigma_{12}^{\mathrm{odd}} = \sigma_{21}^{\mathrm{odd}} = \nu_o(\partial_y u_y - \partial_x u_x).
+\end{equation}
+In contrast to the constant-coefficient simplification $\nu_o\nabla^2(\epsilon\mathbf{u})$, retaining the spatial derivatives of $\nu_o(x,y)$ inside the stress divergence $\partial_j\sigma_{ij}^{\mathrm{odd}}$ is indispensable on any non-orientable manifold, where $\nu_o$ cannot be constant.
+
+\begin{prop}[Zero dissipation, exact Hermiticity, and covariant gradient drift]\label{prop:herm}
+Let $\Sigma$ be any closed flat $2$-manifold ($\partial\Sigma=\emptyset$) and let $f,\nu_o\in C^\infty(\Sigma,\OO_\Sigma)$ be smooth pseudoscalar profiles.
+\begin{enumerate}
+\item \textbf{Pointwise and global zero mechanical work:} The odd-viscous stress satisfies $e_{ij}\sigma_{ij}^{\mathrm{odd}}\equiv 0$ pointwise, and the total quadratic acoustic energy $E=\tfrac12\int_\Sigma(\phi^2+|\mathbf{u}|^2)\dd A$ is conserved identically ($\dot E=0$).
+\item \textbf{Exact Hermiticity and gradient-drift operator:} For a one-dimensional profile $(f(x),\nu_o(x))$ and plane-wave ansatz $\Psi(x,y,t)=(\phi,u_x,u_y)^T e^{i(k_y y-\omega t)}$, the covariant odd-viscous force $\mathbf{f}^{\mathrm{odd}}=\nabla\cdot\boldsymbol{\sigma}^{\mathrm{odd}}$ decomposes as
+\begin{equation}\label{eq:odd_decomp}
+  f_x^{\mathrm{odd}} = L u_y + i k_y \nu_o'(x) u_x,\qquad
+  f_y^{\mathrm{odd}} = -L u_x + i k_y \nu_o'(x) u_y,\qquad
+  L \equiv \partial_x\big(\nu_o(x)\partial_x\big) - k_y^2\nu_o(x).
+\end{equation}
+Consequently, $\partial_t\Psi=-i\HH(k_y)\Psi$ is generated by the strictly Hermitian operator ($\HH(k_y)^\dagger=\HH(k_y)$ on $L^2(\Sigma;\C^3)$)
+\begin{equation}\label{eq:ham}
+  \HH(k_y) =
+  \begin{pmatrix}
+    0 & -i c_s\partial_x & c_s k_y \\
+    -i c_s\partial_x & -k_y\nu_o'(x) & i\big[f(x)+L\big] \\
+    c_s k_y & -i\big[f(x)+L\big] & -k_y\nu_o'(x)
+  \end{pmatrix}.
+\end{equation}
+\end{enumerate}
+\end{prop}
+\begin{proof}
+Using the symmetry of $e_{ij}$ and \eqref{eq:odd_stress_comp}, direct contraction yields
+\[
+  e_{ij}\sigma_{ij}^{\mathrm{odd}} = (e_{11}-e_{22})\sigma_{11}^{\mathrm{odd}} + 2 e_{12}\sigma_{12}^{\mathrm{odd}}
+  = \nu_o\big[(e_{11}-e_{22})(2e_{12}) + 2e_{12}(e_{22}-e_{11})\big] \equiv 0.
+\]
+Differentiating $E(t)$ along \eqref{eq:fluid_pde} and integrating by parts on $\partial\Sigma=\emptyset$ gives
+\[
+  \frac{dE}{dt} = \int_\Sigma\!\Big[-c_s\partial_i(\phi u_i) + f\,\epsilon_{ij}u_i u_j + u_i\partial_j\sigma_{ij}^{\mathrm{odd}}\Big]\dd A
+  = -\int_\Sigma e_{ij}\sigma_{ij}^{\mathrm{odd}}\dd A = 0,
+\]
+since $\epsilon_{ij}u_i u_j\equiv 0$ by antisymmetry and $\partial_j u_i\,\sigma_{ij}^{\mathrm{odd}}=e_{ij}\sigma_{ij}^{\mathrm{odd}}$ by symmetry of $\sigma_{ij}^{\mathrm{odd}}$.
+
+For the 1D profile, substituting $\partial_y\mapsto i k_y$ into \eqref{eq:odd_stress_comp} gives
+\begin{align*}
+  f_x^{\mathrm{odd}} &= \partial_x\big[\nu_o(\partial_x u_y + i k_y u_x)\big] + i k_y\nu_o(i k_y u_y - \partial_x u_x) \\
+  &= \partial_x(\nu_o\partial_x u_y) - k_y^2\nu_o u_y + i k_y\big[\partial_x(\nu_o u_x) - \nu_o\partial_x u_x\big] = L u_y + i k_y \nu_o'(x) u_x, \\
+  f_y^{\mathrm{odd}} &= \partial_x\big[\nu_o(i k_y u_y - \partial_x u_x)\big] - i k_y\nu_o(\partial_x u_y + i k_y u_x) \\
+  &= -\partial_x(\nu_o\partial_x u_x) + k_y^2\nu_o u_x + i k_y\big[\partial_x(\nu_o u_y) - \nu_o\partial_x u_y\big] = -L u_x + i k_y \nu_o'(x) u_y.
+\end{align*}
+Multiplying $\partial_t\Psi$ by $i$ produces \eqref{eq:ham}. Because $c_s, f(x), \nu_o(x)$ are real-valued, $(-i c_s\partial_x)^\dagger=-i c_s\partial_x$, $L^\dagger=(\partial_x\nu_o\partial_x - k_y^2\nu_o)^\dagger=L$, the off-diagonal blocks satisfy $(i[f+L])^\dagger = -i[f+L]$, and the diagonal drift $-k_y\nu_o'(x)$ is real; hence $\HH(k_y)^\dagger=\HH(k_y)$ identically.
+\end{proof}
+
+\begin{remark}[Failure of naive non-covariant odd viscosity]
+Had one instead inserted a spatially varying coefficient outside the Laplacian, $\mathbf{f}^{\mathrm{naive}}=\nu_o(x)\nabla^2(J\mathbf{u})$ with $J=(\begin{smallmatrix}0&1\\-1&0\end{smallmatrix})$, the resulting operator would satisfy $\mathbf{f}^{\mathrm{odd}}-\mathbf{f}^{\mathrm{naive}}=\nu_o'(x)[(\partial_x u_y + i k_y u_x)\hat{\mathbf{x}} + (i k_y u_y - \partial_x u_x)\hat{\mathbf{y}}]$, whose anti-Hermitian part $\tfrac12[\nu_o'(x)\partial_x]$ injects spurious non-Hermitian gain and loss whenever $\nu_o'(x)\neq 0$ and omits the physical diagonal gradient drift $-k_y\nu_o'(x)I_2$.
+\end{remark}
+
+\subhead{Bulk spin-$1$ Hamiltonian and Chern number verification}
+For a spatially uniform orientable bulk with constant $(f_0,\nu_0)$, Fourier transformation $\nabla\mapsto i\mathbf{k}$ converts \eqref{eq:ham} into the $3\times 3$ Hermitian spin-$1$ Hamiltonian [5]
+\begin{equation}\label{eq:hbulk}
+  \HH_{\mathrm{bulk}}(\mathbf{k}) =
+  \begin{pmatrix}
+    0 & c_s k_x & c_s k_y \\
+    c_s k_x & 0 & i\Omega_k \\
+    c_s k_y & -i\Omega_k & 0
+  \end{pmatrix},
+  \qquad
+  \Omega_k \equiv f_0 - \nu_0 k^2, \quad k^2 = k_x^2 + k_y^2,
+\end{equation}
+whose three bands are the flat geostrophic zero band $\omega_0(\mathbf{k})=0$ and the gapped Poincar\'e acoustic bands $\omega_\pm(\mathbf{k})=\pm\sqrt{c_s^2 k^2 + \Omega_k^2}$. Defining the unit vector $\mathbf{d}(\mathbf{k})=(c_s k_x, c_s k_y, \Omega_k)/\omega_+(\mathbf{k})\in S^2$, the presence of $\nu_0\neq 0$ compactifies the momentum plane $\R^2\cup\{\infty\}\cong S^2$ because $\mathbf{d}(\mathbf{k})\to (0,0,-\sgn(\nu_0))$ uniformly as $k\to\infty$, whereas $\mathbf{d}(\mathbf{0})=(0,0,\sgn(f_0))$ at the origin. The Berry curvature of the upper band $u_+(\mathbf{k})$ integrates radially to the skyrmion winding number of $\mathbf{d}:S^2\to S^2$ (multiplied by $2$ for spin-$1$):
+\begin{equation}\label{eq:chern}
+  \begin{aligned}
+    C_+ &= \frac{1}{2\pi}\int_{\R^2} F_{xy}(\mathbf{k})\dd^2 k
+         = \frac{1}{2\pi}\int_0^\infty 2\pi k \big(-2\operatorname{Im}\langle\partial_{k_x}u_+|\partial_{k_y}u_+\rangle\big)\dd k \\
+        &= -\big(\sgn(f_0)+\sgn(\nu_0)\big) \in \{-2, 0, +2\},
+  \end{aligned}
+\end{equation}
+with ultraviolet regularization scale $k_*=\sqrt{|f_0/\nu_0|}$. Evaluating the radial integral of the exact Berry curvature via $240$-node Gauss--Legendre quadrature over $k\in[0,\infty)$ (mapped via $k=\tan(\theta)$) confirms \eqref{eq:chern} across all four sign quadrants to better than $10^{-8}$, as documented in Table~\ref{tab:chern}.
+
+\begin{table}[htbp]
+\centering
+\small
+\begin{tabular}{@{}lcccc@{}}
+\toprule
+\textbf{Sign sector} & $(f_0,\nu_0)$ & \textbf{Numerical $C_+$} & \textbf{Exact $C_+$} & \textbf{Abs.\ error $|C_+^{\mathrm{num}}-C_+|$} \\
+\midrule
+$(+,+)$ same-sign & $(+3.0,\,+0.08)$ & $-2.0000000000037$ & $-2$ & $3.68\times 10^{-12}$ \\
+$(-,-)$ same-sign & $(-3.0,\,-0.08)$ & $+2.0000000000037$ & $+2$ & $3.68\times 10^{-12}$ \\
+$(+,-)$ opposite-sign & $(+3.0,\,-0.08)$ & $-6.80\times 10^{-9}$ & $0$ & $6.80\times 10^{-9}$ \\
+$(-,+)$ opposite-sign & $(-3.0,\,+0.08)$ & $+6.80\times 10^{-9}$ & $0$ & $6.80\times 10^{-9}$ \\
+\bottomrule
+\end{tabular}
+\caption{Direct $240$-node Gauss--Legendre Berry-curvature integration of \eqref{eq:hbulk} ($c_s=1.0$, $k_*=\sqrt{|f_0/\nu_0|}=6.1237$), verifying $|\Delta C_+|=4$ across a same-sign seam vs.\ $|\Delta C_+|=0$ across an opposite-sign seam.}
+\label{tab:chern}
+\end{table}
+
+\heading{3 \quad Stiefel--Whitney obstruction and boundaryless chiral waveguides}
+Under the orientation-reversing glide reflection $G_x:(x,y)\mapsto(x+L_x,L_y-y)$ in \eqref{eq:deck}, the scalar perturbation $\phi$ and tangent vector $\mathbf{u}=(u_x,u_y)$ transform according to the pushforward $dG_x=\mathrm{diag}(+1,-1)$:
+\begin{equation}\label{eq:glide_fields}
+  \phi(x+L_x,y) = +\phi(x,L_y-y),\quad
+  u_x(x+L_x,y) = +u_x(x,L_y-y),\quad
+  u_y(x+L_x,y) = -u_y(x,L_y-y).
+\end{equation}
+Because $\partial_y\mapsto -\partial_y$ under $y\mapsto L_y-y$, the strain-rate components satisfy $e_{11}\mapsto +e_{11}$, $e_{22}\mapsto +e_{22}$, and $e_{12}\mapsto -e_{12}$, while the Levi-Civita pseudotensor flips sign: $\epsilon_{ij}\mapsto (\det dG_x)\epsilon_{ij}=-\epsilon_{ij}$.
+
+\begin{theorem}[Stiefel--Whitney obstruction and spectral fingerprints of $\K^2$]\label{thm:sw}
+Let $\Sigma$ be a closed smooth $2$-manifold with orientation line bundle $\OO_\Sigma\to\Sigma$ and first Stiefel--Whitney class $w_1(\Sigma)=w_1(\OO_\Sigma)\in H^1(\Sigma;\Z_2)$.
+\begin{enumerate}
+\item \textbf{Topological obstruction.} Coordinate covariance of the odd-viscous fluid equations \eqref{eq:fluid_pde} (and of the odd-elastic equations in Section~5) under orientation-reversing deck transformations holds if and only if $f$, $\nu_o$, and $K^o$ are smooth sections of $\OO_\Sigma$. On $\K^2$,
+\begin{equation}\label{eq:pseudoscalar}
+  f(x+L_x,y) = -f(x,L_y-y),\ \;
+  \nu_o(x+L_x,y) = -\nu_o(x,L_y-y),\ \;
+  K^o(x+L_x,y) = -K^o(x,L_y-y).
+\end{equation}
+Consequently, whenever $w_1(\Sigma)\neq 0$, no nowhere-vanishing smooth odd-viscosity, Coriolis, or odd-elasticity field can exist on $\Sigma$. Every transverse smooth section reverses sign along a closed $1$-cycle $\Gamma=\nu_o^{-1}(0)$ representing the Poincar\'e dual $\PD(w_1(\Sigma))\in H_1(\Sigma;\Z_2)\setminus\{0\}$.
+\item \textbf{Unpaired vs.\ paired seam chirality.} On any orientable closed surface ($w_1(\Sigma)=0$), the zero locus $\Gamma=\partial\{f>0\}$ is null-homologous in $H_1(\Sigma;\Z_2)$, forcing an even number of counter-propagating chiral seams with identically zero net chirality. On $\K^2$, a single vertical seam $\Gamma_V=\{x=L_x/2\}$ represents $\PD(w_1(\K^2))$ and supports an unpaired unidirectional boundaryless waveguide.
+\item \textbf{Horizontal M\"obius $\pi$-flux splitting.} For horizontal profiles $(f(y),\nu_o(y))$ odd under $y\mapsto L_y-y$, the operator $\HH_H(k_x)$ commutes with the vertical reflection $\RR_y:(\phi,u_x,u_y)(y)\mapsto(\phi,u_x,-u_y)(L_y-y)$. On the one-sided M\"obius centerlines $\{y=0\}\cup\{y=L_y/2\}$, glide equivariance imposes $e^{i k_x L_x}=\sigma\in\{+1,-1\}$, quantizing $\sigma=+1$ Kelvin modes at integer harmonics $k_x=2\pi n/L_x$ and $\sigma=-1$ Yanai modes at half-integer harmonics $k_x=2\pi(n+\tfrac12)/L_x$.
+\end{enumerate}
+\end{theorem}
+\begin{proof}
+(1) Under any local chart transition $\varphi$ with Jacobian $J=\partial x'/\partial x$, the Levi-Civita symbol transforms as $\epsilon'_{ab}=(\det J)^{-1}J_a^i J_b^j\epsilon_{ij}$ (or equivalently by $\sgn(\det J)$ in orthonormal frames), whose transition cocycle is precisely that of the orientation line bundle $\OO_\Sigma$. Thus the tensor products $f\epsilon_{ij}$, $\nu_o\epsilon_{ik}$, and $K^o\epsilon_{ik}$ define intrinsic coordinate-free $(0,2)$ or $(1,1)$ tensors on $\Sigma$ if and only if $f,\nu_o,K^o\in\Gamma^\infty(\Sigma,\OO_\Sigma)$. On $\K^2$, evaluating this condition on the orientation-reversing generator $G_x$ gives \eqref{eq:pseudoscalar}. Now a real line bundle admits a nowhere-vanishing smooth section if and only if it is trivial, i.e., $w_1(\OO_\Sigma)=0$; contrapositively, $w_1(\Sigma)\neq 0$ prohibits any nowhere-vanishing section. By standard differential topology, the zero locus of any section transverse to the zero section represents the Poincar\'e dual of the $\Z_2$ Euler class $e_{\Z_2}(\OO_\Sigma)=w_1(\OO_\Sigma)=w_1(\Sigma)$, which is non-zero in $H_1(\Sigma;\Z_2)$.
+
+(2) Checking \eqref{eq:glide_fields} against \eqref{eq:ham} for $x$-dependent odd profiles $f(x+L_x)=-f(x)$, $\nu_o(x+L_x)=-\nu_o(x)$ (which obey $\nu_o'(x+L_x)=-\nu_o'(x)$) shows that $G_x$ maps $k_y\mapsto -k_y$, flips $u_y\mapsto -u_y$, and conjugates $L\mapsto -L$, hence
+\begin{equation}\label{eq:gx_conj}
+  G_x\,\HH(-k_y)\,G_x^{-1} = \HH(+k_y).
+\end{equation}
+On the double cover $\widetilde{\T}^2=[0,2L_x)\times[0,L_y)$, a profile with a single zero in $[0,L_x)$ has two opposite seams at $x=L_x/2$ and $x=3L_x/2$, which carry opposite propagation directions in $\widetilde{\T}^2$. Quotienting by $G_x$ identifies the second seam at $(3L_x/2,y)$ with the first seam at $(L_x/2,L_y-y)$ while reversing $y\mapsto L_y-y$, so the two double-cover branches collapse into a single physical seam at $x=L_x/2$ whose modes all propagate in the same physical direction $+y$. By contrast, on any orientable surface ($w_1(\Sigma)=0$), $\OO_\Sigma$ is trivial and $\{f>0\}$ is a globally well-defined open submanifold with boundary $\Gamma$, so the algebraic sum of sign jumps across $\Gamma$ is zero and counter-propagating seams necessarily occur in pairs.
+
+(3) For $y$-dependent profiles $f(L_y-y)=-f(y)$ and $\nu_o(L_y-y)=-\nu_o(y)$ (independent of $x$, so $k_x$ is conserved), differentiating gives $\nu_o'(L_y-y)=+\nu_o'(y)$. In the plane-wave ansatz $e^{i(k_x x-\omega t)}$, the covariant odd-viscous Hamiltonian is
+\begin{equation}\label{eq:ham_h}
+  \HH_H(k_x) =
+  \begin{pmatrix}
+    0 & c_s k_x & -i c_s\partial_y \\
+    c_s k_x & +k_x\nu_o'(y) & i\big[f(y)+L_y^{\mathrm{op}}\big] \\
+    -i c_s\partial_y & -i\big[f(y)+L_y^{\mathrm{op}}\big] & +k_x\nu_o'(y)
+  \end{pmatrix},
+  \qquad L_y^{\mathrm{op}} \equiv \partial_y(\nu_o(y)\partial_y)-k_x^2\nu_o(y).
+\end{equation}
+Under $\RR_y:(\phi,u_x,u_y)(y)\mapsto(\phi,u_x,-u_y)(L_y-y)$, we have $\partial_y\mapsto -\partial_y$, $f+L_y^{\mathrm{op}}\mapsto -(f+L_y^{\mathrm{op}})$, and $+k_x\nu_o'(y)\mapsto +k_x\nu_o'(y)$, so every block of \eqref{eq:ham_h} is preserved: $[\RR_y,\HH_H(k_x)]=0$. Since $\RR_y^2=I$, every non-degenerate eigenmode $\psi(y)$ of $\HH_H(k_x)$ carries a definite parity eigenvalue $\RR_y\psi=\sigma\psi$ with $\sigma\in\{+1,-1\}$. Imposing glide equivariance \eqref{eq:glide_fields} on the Bloch state $\Psi(x,y)=e^{ik_x x}\psi(y)$ yields
+\[
+  e^{ik_x L_x}\psi(y) = \RR_y\psi(y) = \sigma\psi(y)
+  \implies k_x = \begin{cases} 2\pi n/L_x & (\sigma = +1), \\ 2\pi(n+\tfrac12)/L_x & (\sigma = -1), \end{cases}
+  \quad n\in\Z.
+\]
+Near the $y=0$ equatorial seam, the dispersionless Kelvin wave has $u_y\equiv 0$ and symmetric $\phi,u_x$, placing it in $\sigma=+1$, whereas the Yanai mode is dominated by symmetric $u_y$ (so $\RR_y u_y = -u_y$) and antisymmetric $\phi,u_x$, placing it strictly in $\sigma=-1$ and inducing a topological $\pi$-flux shift.
+\end{proof}
+
+\subhead{Nyquist-free symmetric Galerkin discretization}
+To verify Theorem~\ref{thm:sw} without spectral-aliasing artifacts, we discretize $\HH(k_y)$ and $\HH_H(k_x)$ in a symmetric odd-dimension Fourier--Galerkin basis $e_m(x)=e^{2\pi i m x/L}/\sqrt{L}$ with $m\in\{-K,\dots,K\}$ ($M=2K+1$, omitting any unpaired Nyquist frequency). Multiplication by any smooth real profile $g(x)$ is represented by the exact Hermitian Toeplitz matrix $T(g)_{m,n}=\hat g_{m-n}$ evaluated via $N_q=512$-point periodic trapezoidal quadrature (spectrally exact to machine precision for smooth profiles), and the self-adjoint second-order operator $L=\partial_x(\nu_o\partial_x)-k_y^2\nu_o$ is assembled directly in symmetrized form $L_{m,n}=-(k_m k_n + k_y^2)\hat\nu_{m-n}$, guaranteeing exact discrete Hermiticity $L^\dagger=L$. We use $K=44$ ($M=89$, $3M=267$) on the double cover $[0,2L_x)$ for $\K^2_V$ and $K=32$ ($M=65$, $3M=195$) on $[0,L_x)$ for $\T^2$ and $\K^2_H$, on equal-area $12\times 12$ drums with $c_s=1.0$, $f_0=3.0$, and $|\nu_0|=0.08$.
+
+Because the basis is strictly symmetric around $m=0$, the discrete deck operators $G_x$ (which multiplies mode $m$ by $(-1)^m$ and flips $u_y$) and $\RR_y$ (which maps $m\mapsto -m$ and flips $u_y$) are exact orthogonal matrices obeying
+\begin{equation}\label{eq:comm_errs}
+  \max\big|G_x\HH(-k_y)G_x^T - \HH(+k_y)\big| = 0.00\times 10^0,\qquad
+  \max\big|\RR_y\HH_H(k_x)\RR_y^T - \HH_H(k_x)\big| = 3.06\times 10^{-15}.
+\end{equation}
+For single-seam $\K^2_V$ we adopt the $C^\infty$ flat-plateau odd-harmonic profile
+\begin{equation}\label{eq:plateau}
+  s(x) = \frac{\tanh\big(\cos(\pi x/L_x)/0.25\big)}{\tanh(4)},\qquad
+  f(x)=f_0\,s(x),\qquad \nu_o(x)=\nu_0\,s(x),
+\end{equation}
+which obeys $s(x+L_x)=-s(x)$ and has a single vertical seam $\Gamma_V=\{x=L_x/2\}$ inside $[0,L_x)$. For the equal-area twin-seam torus $\T^2_{\mathrm{2\text{-}seam}}$ on $[0,L_x)$, we take $s_{\mathrm{twin}}(x)=s(2x)$, producing two opposite seams at $x=L_x/4$ and $x=3L_x/4$.
+
+\subhead{Critical-layer continuum filtering and complete 12-mode $\K^2_V$ spectrum}
+A subtle analytical phenomenon arises at every zero seam where $\nu_o(x)$ changes sign linearly: the highest-order differential operator $\partial_x(\nu_o(x)\partial_x)$ degenerates at $\nu_o(x)=0$, creating a singular critical-layer continuous spectrum in the PDE whose finite-$K$ Galerkin discretization produces grid-scale pseudomodes concentrated at the highest Fourier harmonics. Measuring the spectral weight in the top quarter of Fourier modes ($|m|>3K/4$),
+\[
+  \mathrm{tail\_frac}(\Psi) \equiv \frac{\sum_{|m|>3K/4}\big(|\hat\phi_m|^2+|\hat u_{x,m}|^2+|\hat u_{y,m}|^2\big)}{\|\Psi\|_2^2},
+\]
+with cutoff $\mathrm{tail\_frac}<10^{-2}$ separates resolution-converged physical seam modes from critical-layer artifacts by \textbf{eight orders of magnitude}:
+\begin{itemize}
+\item Every one of the $12$ physical $\K^2_V$ gap modes in the pure chiral window $\omega\in(0.35,2.48)$ (strictly above the low-frequency Rossby band $\omega\le 0.35$ and below the $n=1$ wall-trapped Poincar\'e bound state $\omega_{P,1}=2.523<f_0=3.0$) satisfies $\mathrm{tail\_frac}\le 4.32\times 10^{-9}$.
+\item By contrast, the $4$ grid-scale critical-layer artifacts appearing at $m=7,8$ inside the same frequency window have $\mathrm{tail\_frac}\in[0.4538,0.4821]$---nearly half their norm piled at the truncation boundary.
+\end{itemize}
+At $m=0$ ($k_y=0$), the two double-cover seams form an exact degenerate $G_x=\pm 1$ doublet at $\omega=1.601583$. Diagonalizing the $2\times 2$ Hellmann--Feynman group-velocity matrix $V_{ab}=\langle\Psi_a|\partial_{k_y}\HH(0)|\Psi_b\rangle$ resolves the exact single-seam group velocity $v_g=+0.543922$ while keeping only the single physical $G_x=+1$ Klein-bottle eigenstate. Table~\ref{tab:drum} compares all four equal-area drums, and Table~\ref{tab:k2v_modes} lists all $12$ converged $\K^2_V$ eigenvalues alongside the $4$ transparently separated critical-layer artifacts.
+
+\begin{table}[htbp]
+\centering
+\footnotesize
+\setlength{\tabcolsep}{4pt}
+\begin{tabular}{@{}lcccc >{\raggedright\arraybackslash}p{4.4cm}@{}}
+\toprule
+\textbf{Manifold} & $w_1$ & \textbf{Seams} & \textbf{Gap modes} & \textbf{Net chir.} & \textbf{Acoustic fingerprint} \\
+\midrule
+Uniform $\T^2$ & $0$ & $0$ & $0$ & $0$ & Silent gap (lowest $\omega=3.000$) \\
+Twin-seam $\T^2_{\mathrm{2\text{-}seam}}$ & $0$ & $2$ & $24$ \scriptsize{($32$ art.)} & $0$ ($+12/-12$) & Paired seams (exact $2:1$ ratio) \\
+Single-seam $\K^2_V$ & $\neq 0$ & $1$ & $12$ \scriptsize{($4$ art.)} & $+12$ ($v_g>0$) & Unpaired chiral ($\Delta C_+=4$ vs.\ $0$) \\
+M\"obius $\K^2_H$ & $\neq 0$ & $2$ \scriptsize{(1-sid.)} & $4$ K / $5$ Y & $\sigma=\pm 1$ & Integer $n\in\Z$ K vs.\ $n+\tfrac12$ Y \\
+\bottomrule
+\end{tabular}
+\caption{Converged gap-mode counts on equal-area ($12\times 12$) flat drums ($c_s=1.0$, $f_0=3.0$, $\nu_0=0.08$, chiral window $\omega\in(0.35,2.48)$, spectral-tail filter $\mathrm{tail\_frac}<10^{-2}$; art.\ denotes filtered critical-layer continuum artifacts).}
+\label{tab:drum}
+\end{table}
+
+\begin{table}[htbp]
+\centering
+\footnotesize
+\setlength{\tabcolsep}{3.8pt}
+\begin{tabular}{@{}rcccr l ccr@{}}
+\toprule
+\multicolumn{6}{c}{\textbf{12 converged $\K^2_V$ modes ($\mathrm{tail\_frac}\le 4.32\times 10^{-9}$)}} & \multicolumn{3}{c}{\textbf{4 filtered artifacts}} \\
+\cmidrule(r){1-6}\cmidrule(l){7-9}
+\# & $m$ & $\omega$ & $v_g$ & $\mathrm{tail\_frac}$ & Branch & $m$ & $\omega$ & $\mathrm{tail\_frac}$ \\
+\midrule
+1 & $5$ & $0.472259$ & $+0.333499$ & $2.88\times 10^{-9}$ & Yanai ($-k_y$) & $7$ & $0.400532$ & $0.4821$ \\
+2 & $1$ & $0.542554$ & $+1.036115$ & $2.43\times 10^{-9}$ & Kelvin ($+k_y$) & $7$ & $0.400534$ & $0.4821$ \\
+3 & $4$ & $0.655691$ & $+0.367822$ & $4.32\times 10^{-9}$ & Yanai ($-k_y$) & $8$ & $0.464889$ & $0.4538$ \\
+4 & $3$ & $0.858197$ & $+0.406442$ & $3.01\times 10^{-9}$ & Yanai ($-k_y$) & $8$ & $0.464893$ & $0.4538$ \\
+5 & $2$ & $1.082078$ & $+0.449398$ & $1.09\times 10^{-9}$ & Yanai ($-k_y$) & \multicolumn{3}{c}{\scriptsize\emph{(singular $\nu_o=0$}} \\
+6 & $2$ & $1.084969$ & $+1.035707$ & $2.29\times 10^{-9}$ & Kelvin ($+k_y$) & \multicolumn{3}{c}{\scriptsize\emph{critical-layer}} \\
+7 & $1$ & $1.329412$ & $+0.495800$ & $1.59\times 10^{-10}$ & Yanai ($-k_y$) & \multicolumn{3}{c}{\scriptsize\emph{discretization}} \\
+8 & $0$ & $1.601583$ & $+0.543922$ & $3.76\times 10^{-10}$ & Yanai ($m=0$) & \multicolumn{3}{c}{\scriptsize\emph{artifacts;}} \\
+9 & $3$ & $1.627085$ & $+1.034958$ & $2.08\times 10^{-9}$ & Kelvin ($+k_y$) & \multicolumn{3}{c}{\scriptsize\emph{$8$-decade}} \\
+10 & $1$ & $1.898909$ & $+0.591484$ & $1.14\times 10^{-9}$ & Yanai ($+k_y$) & \multicolumn{3}{c}{\scriptsize\emph{spectral-tail}} \\
+11 & $4$ & $2.168692$ & $+1.033734$ & $1.82\times 10^{-9}$ & Kelvin ($+k_y$) & \multicolumn{3}{c}{\scriptsize\emph{separation)}} \\
+12 & $2$ & $2.220471$ & $+0.636122$ & $1.95\times 10^{-9}$ & Yanai ($+k_y$) & & & \\
+\bottomrule
+\end{tabular}
+\caption{Complete spectrum of single-seam $\K^2_V$ inside $\omega\in(0.35,2.48)$ ($K=44$, $f_0=3.0$, $\nu_0=0.08$). Every converged mode propagates in $+y$ ($v_g>0$, net chirality $+12$), with $4$ Kelvin states ($v_g\approx +1.035$) and $8$ Yanai states ($v_g\in[+0.333,+0.636]$) cleanly separated from $4$ critical-layer artifacts.}
+\label{tab:k2v_modes}
+\end{table}
+
+\subhead{Anomalous bulk--edge correspondence and horizontal M\"obius quantization}
+Because $f(x)$ and $\nu_o(x)$ are both sections of $\OO_{\K^2}$, they must reverse sign \emph{simultaneously} across $\Gamma_V$, providing a direct boundaryless realization of the anomalous continuous-media bulk--edge correspondence of Tauber, Delplace, and Venaille [6,7]:
+\begin{itemize}
+\item \textbf{Same-sign regime ($f_0\nu_0>0$, $|\Delta C_+|=4$):} Across $x=L_x/2$, $C_+$ jumps from $-2$ to $+2$. Since $\nu_o'(L_x/2)<0$, the covariant diagonal drift $-k_y\nu_o'(L_x/2)>0$ tilts the flat geostrophic zero band upward into a $+y$-propagating chiral drift branch ($v_g\approx +0.12$), reinforcing the Kelvin and Yanai branches so all spectral flow is strictly positive (Figure~\ref{fig:spectral}a, teal dots).
+\item \textbf{Opposite-sign regime ($f_0\nu_0<0$, $|\Delta C_+|=0$):} Both bulk half-spaces have $C_+=0$, yet the low-$k_y$ equatorial Kelvin and Yanai modes still traverse the gap because they are governed by the infrared Coriolis jump at $k\ll k_*$ [4,6]. Simultaneously, reversing $\nu_0$ flips $\nu_o'(L_x/2)>0$, so the covariant drift $-k_y\nu_o'(L_x/2)<0$ tilts the geostrophic band backward ($v_g<0$, Figure~\ref{fig:spectral}a, amber circles), exactly canceling net spectral flow in agreement with $|\Delta C_+|=0$ [7].
+\end{itemize}
+
+Rotating the seam profile to depend on $y$, $f(y)=f_0\tanh(\sin(2\pi y/L_y)/0.25)/\tanh(4)$ and $\nu_o(y)=\nu_0 s_H(y)$, produces two one-sided M\"obius seams along $y=0$ and $y=L_y/2$ whose homology sum equals $\PD(w_1(\K^2))$. Table~\ref{tab:mobius} and Figure~\ref{fig:spectral}b verify the exact $\RR_y$-parity quantization on the $y=0$ centerline: the $4$ Kelvin states carry $\le 0.034\%$ $u_y$-weight and $\sigma=+1.000000$, locking onto integer harmonics $k_x=2\pi n/L_x$, whereas the $5$ Yanai states carry $47.2\%\text{--}68.9\%$ $u_y$-weight and $\sigma=-1.000000$, shifting onto half-integer $\pi$-flux harmonics $k_x=2\pi(n+\tfrac12)/L_x$ that are strictly absent on $\T^2$.
+
+\begin{table}[htbp]
+\centering
+\small
+\begin{tabular}{@{}lccccclcccc@{}}
+\toprule
+\multicolumn{5}{c}{\textbf{Kelvin branch ($\sigma=+1$, integer $n\in\Z$)}} & & \multicolumn{5}{c}{\textbf{Yanai branch ($\sigma=-1$, half-integer $n+\tfrac12$)}} \\
+\cmidrule{1-5}\cmidrule{7-11}
+$n$ & $k_x$ & $\omega$ & $\RR_y$ & $u_y$ frac. & & $n+\tfrac12$ & $k_x$ & $\omega$ & $\RR_y$ & $u_y$ frac. \\
+\midrule
+$1$ & $0.5236$ & $0.5572$ & $+1.0000$ & $0.002\%$ & & $-3.5$ & $-1.8326$ & $1.0942$ & $-1.0000$ & $68.86\%$ \\
+$2$ & $1.0472$ & $1.1140$ & $+1.0000$ & $0.007\%$ & & $-2.5$ & $-1.3090$ & $1.3635$ & $-1.0000$ & $63.68\%$ \\
+$3$ & $1.5708$ & $1.6699$ & $+1.0000$ & $0.016\%$ & & $-1.5$ & $-0.7854$ & $1.6412$ & $-1.0000$ & $58.31\%$ \\
+$4$ & $2.0944$ & $2.2242$ & $+1.0000$ & $0.034\%$ & & $-0.5$ & $-0.2618$ & $1.9263$ & $-1.0000$ & $52.80\%$ \\
+    &          &          &           &           & & $+0.5$ & $+0.2618$ & $2.2178$ & $-1.0000$ & $47.18\%$ \\
+\bottomrule
+\end{tabular}
+\caption{Exact $\RR_y$-parity quantization of horizontal M\"obius-seam modes on $\K^2_H$ ($L_x=L_y=12$, $f_0=3.0$, $\nu_0=0.08$, commutator error $3.06\times 10^{-15}$).}
+\label{tab:mobius}
+\end{table}
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=\linewidth]{figures/fig1_spectral_waveguide.pdf}
+\caption{(a)~Continuous seam dispersion on single-seam $\K^2_V$ showing bulk Poincar\'e bands (shaded), same-sign $f_0\nu_0>0$ modes ($\Delta C_+=4$, teal dots, all $v_g>0$), opposite-sign $f_0\nu_0<0$ anomalous bulk--edge modes ($\Delta C_+=0$, amber circles, with reversed geostrophic drift), and discrete $+k_y$-branch Klein-bottle gap eigenvalues (rust diamonds; $12$ converged modes total vs.\ $0$ on uniform $\T^2$). (b)~Horizontal M\"obius-seam $\K^2_H$ quantization cleanly separating integer Kelvin ($\sigma=+1$, teal circles, all $4$ modes visible) from half-integer $\pi$-flux Yanai modes ($\sigma=-1$, rust squares, $5$ modes).}
+\label{fig:spectral}
+\end{figure}
+
+\heading{4 \quad Time-domain 2D pseudospectral RK4 obstacle scattering}
+Spectral unidirectionality guarantees immune wave transport only if it survives real-space scattering against strong, localized inhomogeneities that break translation invariance along the seam. To test this directly in the time domain without artificial dissipation, we introduce a spatially varying local sound speed $c(x,y)>0$ in the exact skew-adjoint conservative form
+\begin{equation}\label{eq:rk4_pde}
+  \partial_t\phi = -\nabla\cdot\big(c(x,y)\mathbf{u}\big),\qquad
+  \partial_t\mathbf{u} = -c(x,y)\nabla\phi + f(x)J\mathbf{u} + \nabla\cdot\boldsymbol{\sigma}^{\mathrm{odd}},
+\end{equation}
+where $J=(\begin{smallmatrix}0&1\\-1&0\end{smallmatrix})$ and $\boldsymbol{\sigma}^{\mathrm{odd}}$ is the full covariant stress \eqref{eq:odd_stress_comp}.
+
+\begin{lemma}[Discrete skew-adjoint energy conservation and glide equivariance]\label{lem:rk4}
+Let $D_x,D_y$ denote periodic spectral differentiation matrices with Nyquist modes explicitly zeroed ($D_x^T=-D_x$, $D_y^T=-D_y$) on an even periodic double-cover grid $[0,2L_x)\times[0,L_y)$ of spacing $h$.
+\begin{enumerate}
+\item The spatial semi-discretization of \eqref{eq:rk4_pde} is strictly skew-adjoint with respect to the discrete Euclidean inner product, so the discrete energy $E_h=\tfrac12 h^2\sum_{i,j}(\phi_{ij}^2+u_{x,ij}^2+u_{y,ij}^2)$ satisfies $\frac{dE_h}{dt}\equiv 0$ identically prior to time discretization, for arbitrary $c(x,y)$, $f(x)$, and $\nu_o(x)$.
+\item Whenever $c(x+L_x,y)=c(x,L_y-y)$ is glide-even while $f(x+L_x)=-f(x)$ and $\nu_o(x+L_x)=-\nu_o(x)$ are glide-odd, the semi-discrete flow commutes exactly with the grid glide involution $G_x$, so any initially $G_x$-equivariant wave packet remains strictly on $\K^2_V$ for all $t\ge 0$.
+\end{enumerate}
+\end{lemma}
+\begin{proof}
+Zeroing the Nyquist frequency ensures that $D_x$ and $D_y$ are real skew-symmetric matrices ($D_\alpha^T=-D_\alpha$). In discrete matrix notation, the acoustic pressure--divergence coupling has the block form
+\[
+  \frac{d}{dt}\begin{pmatrix}\phi\\u_x\\u_y\end{pmatrix}
+  = \begin{pmatrix}
+    0 & -D_x C & -D_y C \\
+    -C D_x & 0 & 0 \\
+    -C D_y & 0 & 0
+  \end{pmatrix}\begin{pmatrix}\phi\\u_x\\u_y\end{pmatrix} + \text{(Coriolis + odd-viscous terms)},
+\]
+where $C=\mathrm{diag}(c_{ij})$. Since $(-D_\alpha C)^T = -C^T D_\alpha^T = +C D_\alpha = -(-C D_\alpha)$, the pressure--velocity block is strictly skew-symmetric. The Coriolis block is pointwise antisymmetric ($u_x(f u_y)+u_y(-f u_x)=0$). For the discrete covariant odd-viscous stress, writing $S_{11}=N(D_x u_y + D_y u_x)$ and $S_{12}=N(D_y u_y - D_x u_x)$ with $N=\mathrm{diag}(\nu_{o,ij})$, the discrete inner product gives
+\begin{align*}
+  u_x^T(D_x S_{11} + D_y S_{12}) &+ u_y^T(D_x S_{12} - D_y S_{11}) \\
+  &= -(D_x u_x)^T S_{11} - (D_y u_x)^T S_{12} - (D_x u_y)^T S_{12} + (D_y u_y)^T S_{11} \\
+  &= (D_y u_y - D_x u_x)^T N (D_x u_y + D_y u_x) \\
+  &\quad - (D_x u_y + D_y u_x)^T N (D_y u_y - D_x u_x) \equiv 0.
+\end{align*}
+Thus the entire spatial operator $\mathcal{L}_h$ obeys $\mathcal{L}_h^T=-\mathcal{L}_h$, giving $\dot E_h = \Psi^T\mathcal{L}_h\Psi\equiv 0$. Part~(2) follows directly from $G_x D_x G_x^{-1}=+D_x$, $G_x D_y G_x^{-1}=-D_y$, $G_x C G_x^{-1}=C$, and $G_x N G_x^{-1}=-N$.
+\end{proof}
+
+\subhead{Wave-packet setup and matched refractive control}
+We integrate \eqref{eq:rk4_pde} on the orientable double cover $[0,2L_x)\times[0,L_y)=24\times 18$ discretized on an isotropic $96\times 72$ Fourier grid ($h=0.25$) using classical fourth-order Runge--Kutta ($\Delta t=0.015$, $740$ steps, final time $t=11.1$). Along the vertical Klein seam $x_{\mathrm{seam}}=L_x/2=6.0$ ($f_0=3.0$, $\nu_0=0.05$, profile \eqref{eq:plateau}), we launch a mid-gap Kelvin wave packet centered at $y_0=4.5$ with carrier frequency $\omega_0=1.50=0.50\,f_0$, wavenumber $k_{y0}=1.50$, longitudinal width $\sigma_y=1.65$, and transverse envelope matched to the exact $c_0=1$ equatorial Kelvin mode $\phi_K(x)=u_{y,K}(x)\propto\exp(\int_{L_x/2}^x \frac{f(s)}{c_0}\dd s)$, symmetrized by $\Psi\mapsto\tfrac12(\Psi+G_x\Psi)$ onto $\K^2_V$. Directly ahead of the packet at $(x_{\mathrm{seam}},y_{\mathrm{obs}})=(6.0,9.0)$ (and its glide image $(18.0,9.0)$), we place a strong Gaussian $75\%$ sound-speed reduction barrier of radius $w_{\mathrm{obs}}=0.85$:
+\[
+  c_{\K^2}(x,y) = 1 - 0.75\Big[\exp\!\Big(-\frac{(x-6)^2+(y-9)^2}{2 w_{\mathrm{obs}}^2}\Big)
+  + \exp\!\Big(-\frac{(x-18)^2+(y-9)^2}{2 w_{\mathrm{obs}}^2}\Big)\Big].
+\]
+As an equal-aperture non-chiral benchmark, we propagate the \emph{identical} initial wave packet against the \emph{identical} $75\%$ barrier inside a non-chiral refractive acoustic waveguide ($f\equiv 0$, $\nu_o\equiv 0$) with core speed $c_{\mathrm{core}}=1.0$ along $x=6.0$ and higher cladding speed $c_{\mathrm{clad}}=1.45$ matching the transverse confinement scale of the Kelvin seam.
+
+\begin{table}[htbp]
+\centering
+\footnotesize
+\setlength{\tabcolsep}{4.5pt}
+\begin{tabular}{@{}lccccc@{}}
+\toprule
+\textbf{Waveguide ($t=11.1$, $75\%$ barrier)} & $T$ & $R$ & \textbf{Bwd.\ flux} & \textbf{Energy drift} & \textbf{Glide err.\ $G_x$} \\
+\midrule
+Single-seam $\K^2_V$ ($f_0=3$, $\nu_0=0.05$) & $99.62\%$ & $0.38\%$ & $0.715\%$ & $4.29\times 10^{-9}$ & $5.88\times 10^{-15}$ \\
+Refractive control ($c_{\mathrm{clad}}=1.45$) & $55.86\%$ & $43.56\%$ & $19.345\%$ & $2.09\times 10^{-8}$ & --- \\
+\midrule
+\textbf{Suppression (control / $\K^2_V$)} & --- & $\mathbf{115.3\times}$ & $\mathbf{27.0\times}$ & --- & --- \\
+\bottomrule
+\end{tabular}
+\caption{Head-to-head 2D pseudospectral RK4 barrier-scattering metrics evaluated on the fundamental domain $[0,L_x)\times[0,L_y)$ ($96\times 72$ double-cover grid, $h=0.25$, $\Delta t=0.015$, $740$ steps).}
+\label{tab:rk4}
+\end{table}
+
+Table~\ref{tab:rk4} and Figure~\ref{fig:scattering} document the time-domain outcome. On $\K^2_V$, the wave packet bends around and tunnels through the $75\%$ impedance barrier without reversing direction, delivering $T_{\K^2}=99.62\%$ of total energy into the transmitted region $y>y_{\mathrm{obs}}$ while leaving only $R_{\K^2}=0.38\%$ in $y<y_{\mathrm{obs}}$ ($0.715\%$ backward Poynting flux $S_y=c\phi u_y<0$). Over all $740$ RK4 steps, total energy is conserved to $4.29\times 10^{-9}$ and exact Klein glide equivariance is preserved to $5.88\times 10^{-15}$---confirming Lemma~\ref{lem:rk4} numerically to floating-point precision. In the matched non-chiral refractive waveguide, the same $75\%$ barrier spawns a prominent counter-propagating echo carrying $R_{\mathrm{ctrl}}=43.56\%$ of total energy ($19.345\%$ backward Poynting flux) and cutting transmission to $T_{\mathrm{ctrl}}=55.86\%$. The boundaryless Klein seam thus achieves a \textbf{$115.3\times$ reduction in backscattered energy} ($27.0\times$ in backward Poynting flux). The small finite residual $R_{\K^2}=0.38\%$ is physically expected: a compact barrier of width $w_{\mathrm{obs}}=0.85$ scatters a tiny high-wavenumber tail of the Gaussian packet above the finite bulk gap $f_0=3.0$ into propagating Poincar\'e waves.
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=\linewidth]{figures/fig2_obstacle_scattering.pdf}
+\caption{2D pseudospectral RK4 wave-packet scattering at $t=11.1$ against an identical $75\%$ sound-speed barrier (dashed blue circle at $x=6.0,y=9.0$). (a)~Single-seam Klein bottle $\K^2_V$ ($T=99.62\%$, $R=0.38\%$); (b)~non-chiral refractive waveguide control ($c_{\mathrm{clad}}=1.45$, $T=55.86\%$, $R=43.56\%$, showing strong reflected packet at $y\approx 4.4$); (c)~$x$-integrated longitudinal energy profile $P(y)$ highlighting $115.3\times$ backscatter suppression in $y<y_{\mathrm{obs}}$.}
+\label{fig:scattering}
+\end{figure}
+
+\heading{5 \quad Odd elasticity and mandatory EP double-walls on $\K^2$}
+Whereas odd viscosity is strictly dissipationless and Hermitian, \emph{odd elasticity} [8,9,10] breaks Maxwell--Betti reciprocity in an active solid, enabling mechanical work cycles and non-Hermitian exceptional points ($\mathrm{EP}_2$). For an isotropic two-dimensional active solid with bulk modulus $B=2.0$, even shear modulus $\mu=1.0$, and zero-torque pseudoscalar odd shear modulus $K^o(x)\in\Gamma^\infty(\K^2,\OO_{\K^2})$, the symmetric Cauchy stress tensor is
+\begin{align}
+  \sigma_{xx} &= (B+\mu)\partial_x u_x + (B-\mu)\partial_y u_y + K^o(x)(\partial_x u_y+\partial_y u_x), \nonumber\\
+  \sigma_{yy} &= (B-\mu)\partial_x u_x + (B+\mu)\partial_y u_y - K^o(x)(\partial_x u_y+\partial_y u_x), \label{eq:odd_el_stress}\\
+  \sigma_{xy} &= \sigma_{yx} = \mu(\partial_x u_y+\partial_y u_x) - K^o(x)(\partial_x u_x-\partial_y u_y), \nonumber
+\end{align}
+and the damped elastodynamic equation of motion (unit mass density) is
+\begin{equation}\label{eq:elasto_pde}
+  \partial_t^2\mathbf{u} + \gamma\,\partial_t\mathbf{u} = \nabla\cdot\boldsymbol{\sigma}, \qquad \gamma\ge 0.
+\end{equation}
+
+\subhead{Uniform bulk $\mathrm{EP}_2$ and exact damped Hopf threshold}
+In a spatially uniform bulk ($K^o=\mathrm{const}$), substituting $\mathbf{u}\propto e^{i(\mathbf{k}\cdot\mathbf{x}-\omega t)}$ and rotating into longitudinal and transverse components $(u_L,u_T)$ reduces \eqref{eq:elasto_pde} to $(\omega^2+i\gamma\omega)\mathbf{u}=k^2\mathbf{D}_{L,T}\mathbf{u}$, where the non-Hermitian dynamical matrix and its eigenvalues are
+\begin{equation}\label{eq:dlt}
+  \mathbf{D}_{L,T} = \begin{pmatrix} B+\mu & K^o \\ -K^o & \mu \end{pmatrix},
+  \qquad
+  \lambda_\pm = \mu + \frac{B}{2} \pm \sqrt{\frac{B^2}{4} - (K^o)^2}.
+\end{equation}
+For $|K^o|<B/2$, both $\lambda_\pm$ are strictly real and positive, so all undamped waves are neutrally stable. At $|K^o|=K^o_{\mathrm{EP}}\equiv B/2=1.0000$, the two eigenvalues collide at $\lambda_{\mathrm{EP}}=\mu+B/2=2.0$ and the eigenvectors coalesce onto a single defective Jordan vector $(1,-1)^T/\sqrt{2}$---an exact second-order exceptional point ($\mathrm{EP}_2$) [8,9]. For $|K^o|>B/2$, $\lambda_\pm=a\pm ib$ splits into a complex conjugate pair with $a=\mu+B/2$ and $b=\sqrt{(K^o)^2-B^2/4}>0$. Writing $\omega=\omega_r+i\omega_i$, neutral Hopf stability ($\omega_i=0$, $\omega_r\in\R$) requires $\omega_r^2=k^2 a$ and $\gamma\omega_r=k^2 b$, which eliminates $\omega_r=k\sqrt{a}$ to yield the exact closed-form damped Hopf threshold
+\begin{equation}\label{eq:hopf}
+  K^o_{\mathrm{Hopf}}(k,\gamma) = \sqrt{\frac{B^2}{4} + \frac{\gamma^2}{k^2}\!\left(\mu+\frac{B}{2}\right)}.
+\end{equation}
+For $B=2.0$, $\mu=1.0$, $k=1.0$, and $\gamma=0.40$, equation~\eqref{eq:hopf} predicts $K^o_{\mathrm{Hopf}}=\sqrt{1.32}=1.1489125293076$, which agrees with $60$-step companion-matrix bisection to $6.66\times 10^{-16}$.
+
+\subhead{Spatially modulated covariant operator on $\K^2$}
+On $\K^2$, Theorem~\ref{thm:sw}(1) forbids $K^o=\mathrm{const}\neq 0$ and mandates glide-odd modulation $K^o(x+L_x)=-K^o(x)$. Expanding $\nabla\cdot\boldsymbol{\sigma}$ from \eqref{eq:odd_el_stress} for $\mathbf{u}(x,y,t)=(u_x,u_y)^T e^{i(k_y y-\omega t)}$ yields the quadratic eigenvalue problem $(-\omega^2-i\gamma\omega)\mathbf{u} = M(k_y)\mathbf{u}$, where the $2\times 2$ block operator $M(k_y)$ splits into an even-elastic Hermitian part and a non-Hermitian odd-elastic part containing explicit spatial gradient coupling $(K^o)'(x)$:
+\begin{align}
+  (M\mathbf{u})_x &= (B+\mu)\partial_x^2 u_x - \mu k_y^2 u_x + i k_y B\partial_x u_y + \partial_x\big[K^o(\partial_x u_y+i k_y u_x)\big] - i k_y K^o(\partial_x u_x - i k_y u_y), \nonumber\\
+  (M\mathbf{u})_y &= \mu\partial_x^2 u_y - (B+\mu)k_y^2 u_y + i k_y B\partial_x u_x - \partial_x\big[K^o(\partial_x u_x-i k_y u_y)\big] - i k_y K^o(\partial_x u_y + i k_y u_x). \label{eq:el_op}
+\end{align}
+Collecting the derivatives of $K^o(x)$ shows that $(K^o)'(x)$ enters \emph{both} diagonally ($+i k_y(K^o)'u_x$, $+i k_y(K^o)'u_y$) and off-diagonally ($+(K^o)'\partial_x u_y$, $-(K^o)'\partial_x u_x$). In the symmetric Nyquist-free Galerkin basis ($K_{\mathrm{el}}=32$, $M=65$ on $[0,2L_x)$), this operator satisfies exact discrete glide equivariance
+\[
+  \max\big|G_x\big(-M(-k_y)\big)G_x^T - \big(-M(+k_y)\big)\big| = 0.00\times 10^0.
+\]
+We linearize the damped quadratic eigenproblem into the $4M\times 4M$ companion matrix for $(\mathbf{u},\partial_t\mathbf{u})$ and restrict strictly to the physical $G_x=+1$ Klein-bottle subspace.
+
+\begin{theorem}[Three-phase non-reciprocal odd elasticity and mandatory EP double-walls on $\K^2$]\label{thm:ep}
+Let $K^o(x)=K^o_0\cos(\pi x/L_x)$ on the flat Klein bottle $\K^2$ ($L_x=L_y=12$, $B=2.0$, $\mu=1.0$). For the fundamental along-seam harmonic $m=1$ ($k_y=2\pi/L_y=0.5236$), the physical $G_x=+1$ elastodynamic spectrum divides into three distinct phases:
+\begin{enumerate}
+\item \textbf{Phase I --- Passive sanctuary ($0\le K^o_0 < K^o_{\mathrm{seam}}=0.20538$):} For $\gamma=0$, all eigenfrequencies are strictly real ($\max\operatorname{Im}\omega\equiv 0$).
+\item \textbf{Phase II --- Conditional sub-EP seam-gradient $PT$-breaking ($0.20538 < K^o_0 \le B/2=1.0000$):} Although $|K^o(x)|\le B/2$ everywhere so no local bulk exceptional point exists anywhere on $\K^2$, the Klein-forced spatial gradient $(K^o)'(x)\neq 0$ couples adjacent low-$k_x$ shear harmonics non-Hermitianly, triggering chiral overstable oscillations in the undamped ($\gamma=0$), $m=1$ sector at $K^o_{\mathrm{seam}}=0.20538$---a factor of $4.87\times$ below the uniform bulk $\mathrm{EP}_2$ threshold $B/2$. At the mid-Phase-II snapshot $K^o_0=0.60$, the dominant unstable mode has $\operatorname{Re}\omega=0.5788$, $\operatorname{Im}\omega=0.0875$, and $\operatorname{Im}\omega/\operatorname{Re}\omega=0.1511$.
+\item \textbf{Phase III --- Super-EP active bulk engine and mandatory EP double-walls ($K^o_0 > B/2$):} Crossing $K^o_0=B/2$ nucleates two symmetric real-space exceptional-point walls bracketing the Klein seam $x=L_x/2$:
+\begin{equation}\label{eq:ep_walls}
+  x_{\mathrm{EP}}^\pm(K^o_0) = \frac{L_x}{2} \pm \frac{L_x}{\pi}\arcsin\!\left(\frac{B}{2K^o_0}\right).
+\end{equation}
+Inside the corridor $|x-L_x/2|<\Delta x_{\mathrm{EP}}$, $|K^o(x)|<B/2$ remains locally passive; outside it, $|K^o(x)|>B/2$ ignites high-wavenumber active bulk engine modes. At $K^o_0=1.65$, the EP double-walls sit at $x_{\mathrm{EP}}^-=3.5130$ and $x_{\mathrm{EP}}^+=8.4870$, the fastest high-$k$ bulk mode grows at $\operatorname{Im}\omega=2.7905$ ($\operatorname{Im}\omega/\operatorname{Re}\omega=0.2462$), and $94.48\%$ of its energy density is confined outside the topologically protected passive seam corridor.
+\end{enumerate}
+\end{theorem}
+
+\begin{table}[htbp]
+\centering
+\footnotesize
+\setlength{\tabcolsep}{4.5pt}
+\begin{tabular}{@{}llccc@{}}
+\toprule
+\textbf{Regime / diagnostic} & \textbf{Scope} & \textbf{Threshold / $K^o_0$} & \textbf{Key observable} & \textbf{Ratio / err.} \\
+\midrule
+Uniform bulk $\mathrm{EP}_2$ & $\gamma=0$, $k>0$ & $K^o_{\mathrm{EP}}=1.0000$ & $\lambda_\pm=2.0$ Jordan & exact $B/2$ \\
+Uniform bulk Hopf & $k=1$, $\gamma=0.40$ & $K^o_{\mathrm{Hopf}}=1.148913$ & $\operatorname{Im}\omega=0$ crossing & $6.66\times 10^{-16}$ \\
+$\K^2$ Phase II onset & $\gamma=0$, $m=1$ & $K^o_{\mathrm{seam}}=0.20538$ & Sub-EP $PT$-breaking & $4.87\times$ below $B/2$ \\
+$\K^2$ Phase II point & $\gamma=0$, $m=1$ & $K^o_0=0.60$ & $\omega=0.5788+0.0875i$ & $\operatorname{Im}/\operatorname{Re}=0.1511$ \\
+$\K^2$ damped onset & $\gamma=0.40$, $m=1$ & $K^o_{\mathrm{damp}}=1.0147$ & Suppressed by $\gamma$ & $1.015\,B/2$ \\
+$\K^2$ Phase III walls & $\gamma=0$, $K^o_0=1.65$ & $x_{\mathrm{EP}}^\pm=3.513, 8.487$ & $\operatorname{Im}\omega=2.7905$ & $94.48\%$ bulk \\
+\bottomrule
+\end{tabular}
+\caption{Quantitative summary of three-phase non-reciprocal odd elasticity on $\K^2$ ($L_x=L_y=12$, $B=2.0$, $\mu=1.0$, $K_{\mathrm{el}}=32$, $G_x$ commutator error $0.00\times 10^0$).}
+\label{tab:odd_el}
+\end{table}
+
+\begin{remark}[Two essential qualifications on Phase II and contrast with Brillouin-zone EPs]
+Two physical qualifications must be stated alongside Theorem~\ref{thm:ep}(2):
+\begin{enumerate}
+\item \emph{Viscoelastic damping suppression:} Because the Phase~II seam-gradient instability occurs at low wavenumber with modest growth rate $\operatorname{Im}\omega$, finite damping suppresses it substantially. Setting $\gamma=0.40$ in the same $m=1$ sector raises the instability threshold from $0.20538$ to $K^o_{\mathrm{damp}}=1.0147$, essentially restoring the bulk $\mathrm{EP}_2$ scale $B/2=1.0$ (Figure~\ref{fig:el_hor}a, teal dash-dot line).
+\item \emph{Local mechanism vs.\ topological unavoidability:} The local gradient-coupling term $(K^o)'\neq 0$ in \eqref{eq:el_op} is not unique to $\K^2$---an artificially modulated twin-seam torus $\T^2$ carrying the same local spatial profile displays the same local gradient coupling. What the non-orientable class $w_1(\K^2)\neq 0$ guarantees is \emph{topological unavoidability}: uniform bulk states $K^o=\mathrm{const}$ cannot exist on $\K^2$, forcing both $(K^o)'\neq 0$ and the real-space passive seam corridor bracketed by $x_{\mathrm{EP}}^\pm$ whenever $K^o_0>B/2$. This real-space domain-wall partitioning is qualitatively distinct from the momentum-space Brillouin Klein-bottle EP collisions of Wang et al.\ [14], where EPs braid and coalesce into vortex points inside a two-band lattice Brillouin zone rather than separating active and passive real-space regions in a continuum solid.
+\end{enumerate}
+\end{remark}
+
+\heading{6 \quad Tabletop chiral acoustic horizon audit: exact $3\times 3$ cubic WKB}
+Finally, we ask whether the Klein-enforced odd-viscosity gradient $\nu_o'(x)\neq 0$ endows a transonic Unruh-type acoustic horizon [15] with chiral Hawking birefringence. To avoid ad-hoc scalar approximations, we boost the full covariant $3\times 3$ Hermitian odd-viscous operator \eqref{eq:ham} with a one-dimensional subsonic-to-supersonic background flow $\mathbf{u}_0=(-v_0(x),0)$, where
+\begin{equation}\label{eq:flow}
+  v_0(x) = c_s\Big[1 + D\tanh\!\Big(\frac{\kappa_0 x}{c_s D}\Big)\Big],\quad
+  c_s=1.0,\ \kappa_0=0.30,\ D=0.45,\
+  T_H^{\mathrm{Unruh}}=\frac{\kappa_0}{2\pi}=0.04775,
+\end{equation}
+connecting asymptotic subsonic speed $v_{\mathrm{sub}}=c_s(1-D)=0.55$ ($x\to -\infty$) to asymptotic supersonic speed $v_{\mathrm{sup}}=c_s(1+D)=1.45$ ($x\to +\infty$) across the sonic horizon $x=0$ with surface gravity $v_0'(0)=\kappa_0=0.30$.
+
+\subhead{Exact $3\times 3$ cubic dispersion and Hellmann--Feynman acoustic equipartition}
+In the comoving frequency $W\equiv\omega+v_0(x)k_x$ (using $e^{i(k_x x+k_y y-\omega t)}$ with flow along $-x$), the local eikonal symbol of the covariant Hamiltonian \eqref{eq:ham} places the gradient drift $\delta\equiv k_y\nu_o'(x_H)$ strictly on the $(2,2)$ and $(3,3)$ momentum entries and \emph{not} on the $(1,1)$ continuity entry:
+\begin{equation}\label{eq:hloc}
+  \HH_{\mathrm{loc}}(\mathbf{k}) =
+  \begin{pmatrix}
+    0 & c_s k_x & c_s k_y \\
+    c_s k_x & -\delta & i\Omega_k \\
+    c_s k_y & -i\Omega_k & -\delta
+  \end{pmatrix},
+  \qquad
+  \Omega_k \equiv f(x_H) - \nu_o(x_H)k^2,\quad k^2 = k_x^2 + k_y^2.
+\end{equation}
+Expanding the exact determinant $\det(W I_3-\HH_{\mathrm{loc}})=0$ shows that the imaginary triple-product terms $\pm i c_s^2 k_x k_y\Omega_k$ cancel identically, leaving the exact real cubic dispersion relation
+\begin{equation}\label{eq:cubic}
+  P(W; k_x, k_y) \equiv W\big[(W+\delta)^2 - \Omega_k^2\big] - c_s^2 k^2(W+\delta) = 0.
+\end{equation}
+Differentiating \eqref{eq:cubic} implicitly with respect to $\delta$ at $\delta=0$ along the positive acoustic branch $W_0=+\sqrt{c_s^2 k^2+\Omega_k^2}$ gives
+\[
+  \Big[3W_0^2 - \Omega_k^2 - c_s^2 k^2\Big]\left.\frac{\partial W}{\partial\delta}\right|_{\delta=0}
+  + 2W_0^2 - c_s^2 k^2 = 0,
+\]
+and since $3W_0^2-\Omega_k^2-c_s^2 k^2 = 2(c_s^2 k^2+\Omega_k^2)$, we obtain the exact Hellmann--Feynman slope
+\begin{equation}\label{eq:hf_slope}
+  \left.\frac{\partial W}{\partial\delta}\right|_{\delta=0}
+  = -\frac{\tfrac12 c_s^2 k^2 + \Omega_k^2}{c_s^2 k^2 + \Omega_k^2}.
+\end{equation}
+In the gapless low-$k$ acoustic regime ($\Omega_k^2\ll c_s^2 k^2$), \eqref{eq:hf_slope} approaches $-1/2$ (evaluating to $-0.501595$ at $k_x=0$, $k_y=0.40$, $f=0$, $\nu_o=0.14142$). Physically, acoustic wave energy is equally partitioned between potential ($\phi$) and kinetic ($\mathbf{u}$) degrees of freedom, and the covariant drift $-\delta$ acts exclusively on the kinetic sector; a naive scalar shift $(W+\delta)^2=c_s^2 k^2+\Omega_k^2$ would overestimate the chiral frequency split by a factor of two.
+
+\subhead{Self-consistent Klein-flank placement ($x_H=L_x/4$)}
+On the smooth Klein-bottle profile $\nu_o(x)=\nu_h\cos(\pi x/L_x)$ ($\nu_h=0.20$, $L_x=12.0$), placing a sonic horizon directly on the zero seam $x=L_x/2$ would set $\nu_o(L_x/2)=0$, removing the superluminal quartic UV dispersion $+\nu_o^2 k^4$ needed to regularize the horizon. Placing the horizon instead on the smooth chiral flank $x_H=L_x/4=3.0$ maximizes the product $|\nu_o(x)\nu_o'(x)|$ while keeping both quartic UV dispersion and Klein-forced odd-viscosity gradient non-zero simultaneously:
+\begin{equation}\label{eq:flank}
+  \nu_o(x_H) = \frac{\nu_h}{\sqrt{2}} = 0.141421,\qquad
+  \nu_o'(x_H) = -\frac{\pi\nu_h}{\sqrt{2}\,L_x} = -0.037024.
+\end{equation}
+
+\begin{theorem}[1D parity no-go, ergoregion/window refutations, and 2D oblique chiral asymmetry]\label{thm:horizon}
+Under the exact $3\times 3$ cubic dispersion \eqref{eq:cubic} evaluated in the local-gradient WKB approximation on the self-consistent Klein chiral flank \eqref{eq:flank} with transonic flow \eqref{eq:flow}:
+\begin{enumerate}
+\item \textbf{Exact 1D ($k_y=0$) parity no-go and superluminal UV cutoff.} At $k_y=0$ ($\delta=0$), \eqref{eq:cubic} factors into $W=0$ and $W^2=f^2+(c_s^2-2f\nu_o)k_x^2+\nu_o^2 k_x^4$, which is strictly invariant under parity reversal $(f,\nu_o)\mapsto(-f,-\nu_o)$ (effective sound speed $c_{\mathrm{eff}}=\sqrt{c_s^2-2f\nu_o}=0.9640$ for $f=0.25$; numerical parity asymmetry $0.0$). Thus 1D normal-incidence Hawking emission exhibits identically zero chiral birefringence. In the gapless Unruh limit ($f=0$), superluminal quartic dispersion $+\nu_o^2 k_x^4$ recovers $T_{\mathrm{eff}}(\omega)\to T_H^{\mathrm{Unruh}}$ as $\omega\to 0$ (error $8.55\times 10^{-15}$) and smoothly terminates thermal emission at the Corley--Jacobson UV cutoff $\omega_{\max}=1.205668$ [16].
+\item \textbf{Refutation of closed high-$k_y$ windows and propagating acoustic ergoregions.}
+  \begin{itemize}
+  \item Retaining the exact transverse mass gap in \eqref{eq:cubic} proves that at $k_y=\pm 1.50$, the asymptotic subsonic propagation floors ($\omega_{\min,\mathrm{sub}}=1.3365$ for $+k_y$, $1.2778$ for $-k_y$) strictly exceed the supersonic UV cutoffs ($\omega_{\max,\mathrm{sup}}=0.8539$ and $0.7821$), so the 2D Hawking window is \emph{completely closed}.
+  \item Setting $\Omega_k=0$ in \eqref{eq:cubic} separates the advected geostrophic drift branch $W+\delta=0$ from the nondispersive acoustic branch $W^2+W\delta-c_s^2 k^2=0$. Along the acoustic branch in the subsonic region ($v_0=v_{\mathrm{sub}}<c_s$), requiring a real propagating root $k_x\in\R$ at $\omega\le 0$ yields the quadratic equation $(c_s^2-v_{\mathrm{sub}}^2)k_x^2 - v_{\mathrm{sub}}\delta k_x + c_s^2 k_y^2 = 0$, whose non-negative discriminant condition $\delta^2 v_{\mathrm{sub}}^2 \ge 4 c_s^2 k_y^2(c_s^2-v_{\mathrm{sub}}^2)$ simplifies exactly to
+  \begin{equation}\label{eq:ergo_bound}
+    |\nu_o'|_{\mathrm{crit}}^{\mathrm{ac}} = \frac{2 c_s\sqrt{c_s^2-v_{\mathrm{sub}}^2}}{v_{\mathrm{sub}}} = 3.036962\,c_s.
+  \end{equation}
+  The actual Klein-flank gradient $|\nu_o'(x_H)|=0.037024$ reaches only $1.22\%$ of \eqref{eq:ergo_bound}, ruling out any propagating acoustic chiral ergoregion.
+  \end{itemize}
+\item \textbf{Open oblique window ($k_y=\pm 0.40$) and $1.38\times$ chiral Hawking flux asymmetry.} At $k_y=\pm 0.40$ ($\delta=\mp 0.014810$), both transverse signs admit open asymptotic 2D emission windows: $\omega\in(0.34265,1.18684)$ (rest mass gap $\Omega_0=0.40814$) for $+k_y$ and $\omega\in(0.32778,1.16823)$ ($\Omega_0=0.39328$) for $-k_y$. Evaluating the Coutant--Parentani--Finazzi [17, Appendix~C] upper-half-plane Cauchy-contour WKB action
+\begin{equation}\label{eq:wkb_contour}
+  S_{\mathrm{WKB}}(\omega,k_y) = 2\operatorname{Im}\int_{\mathcal{C}_+[-q_{\mathrm{tp}}\to k_R]} x\big(v(k_x)\big)\dd k_x,
+  \qquad v(k_x) = \frac{W_+(k_x)-\omega}{k_x},
+\end{equation}
+by $160$-node Gauss--Legendre quadrature along an upper-half-plane semicircle clearing the massive branch cut of $W_+(k_x)$ (matching the 1D analytic integral to $2.66\times 10^{-14}$ with contour-radius path-independence error $1.07\times 10^{-14}$) yields, at the common benchmark frequency $\omega=0.45$,
+\begin{align*}
+  +k_y\ (\delta=-0.014810): &\quad S_{\mathrm{WKB}}=9.35795,\quad T_{\mathrm{eff}}/T_H=1.00714,\quad N(+k_y)=8.6284\times 10^{-5}, \\
+  -k_y\ (\delta=+0.014810): &\quad S_{\mathrm{WKB}}=9.68093,\quad T_{\mathrm{eff}}/T_H=0.97354,\quad N(-k_y)=6.2467\times 10^{-5},
+\end{align*}
+producing a genuine thermal chiral Hawking flux asymmetry $N(+k_y)/N(-k_y)=\mathbf{1.3813}$ ($\mathbf{1.38\times}$) at $\omega=0.45$ without any ergoregion.
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}[Outline of the complex-contour WKB construction]
+In the momentum-space representation of Coutant, Parentani, and Finazzi [17, Appendix~C], the Bogoliubov tunneling action connecting the outgoing positive-norm subsonic root $k_R>0$ to the negative-norm supersonic turning-point root $-q_{\mathrm{tp}}<0$ is determined by analytically continuing $x(v)=\frac{c_s D}{\kappa_0}\operatorname{arctanh}\!\big(\frac{v-c_s}{c_s D}\big)$ in the complex $k_x$-plane along a smooth path $\mathcal{C}_+$ in $\operatorname{Im}k_x>0$ passing above the subsonic/turning-point branch points of the positive cubic root $W_+(k_x)$ of \eqref{eq:cubic}. Using a semicircular contour of radius $R_{\mathcal{C}}$ with endpoints anchored at $-q_{\mathrm{tp}}$ and $k_R$, continuous root tracking of the $3\times 3$ cubic \eqref{eq:cubic} at $160$ Gauss--Legendre nodes resolves the exact analytic continuation without crossing any branch cut; varying $R_{\mathcal{C}}$ confirms path independence to $1.07\times 10^{-14}$, and taking $k_y\to 0$ reproduces the closed 1D turning-point integral to $2.66\times 10^{-14}$. The thermal occupation number $N(\omega,k_y)=(e^{S_{\mathrm{WKB}}}-1)^{-1}$ and effective temperature $T_{\mathrm{eff}}=\omega/S_{\mathrm{WKB}}$ then follow directly.
+\end{proof}
+
+\begin{table}[htbp]
+\centering
+\footnotesize
+\setlength{\tabcolsep}{3.5pt}
+\begin{tabular}{@{}lccccc@{}}
+\toprule
+\textbf{Horizon channel} & $\delta=k_y\nu_o'$ & \textbf{Window $(\omega_{\min},\omega_{\max})$} & \textbf{Status} & $S_{\mathrm{WKB}}$ & \textbf{Asymmetry / ratio} \\
+\midrule
+1D ($k_y=0$, $f=0$) & $0.0$ & $(0,\,1.2057)$ & Open & $T_{\mathrm{eff}}/T_H\to 1$ & parity $=0.0$ \\
+High oblique $k_y=+1.50$ & $-0.0555$ & $(1.3365,\,0.8539)$ & \textbf{Closed} & --- & evanescent \\
+High oblique $k_y=-1.50$ & $+0.0555$ & $(1.2778,\,0.7821)$ & \textbf{Closed} & --- & evanescent \\
+Ergoregion check & $|\nu_o'|=0.0370$ & req.\ $3.0370\,c_s$ & \textbf{Absent} & --- & $1.22\%$ of crit. \\
+Oblique $k_y=+0.40$ & $-0.01481$ & $(0.3427,\,1.1868)$ & \textbf{Open} & $9.3580$ & $T_{\mathrm{eff}}/T_H=1.0071$ \\
+Oblique $k_y=-0.40$ & $+0.01481$ & $(0.3278,\,1.1682)$ & \textbf{Open} & $9.6809$ & $N_+/N_-=\mathbf{1.3813\times}$ \\
+\bottomrule
+\end{tabular}
+\caption{Complete audit of the $3\times 3$ cubic dispersive acoustic horizon on the Klein chiral flank $x_H=L_x/4$ ($\nu_o=0.14142$, $\nu_o'=-0.03702$, $\kappa_0=0.30$, $D=0.45$, $T_H=0.04775$; $S_{\mathrm{WKB}}$ and flux ratio evaluated at $\omega=0.45$).}
+\label{tab:horizon}
+\end{table}
+
+\begin{remark}[Local-gradient WKB scope]
+Theorem~\ref{thm:horizon} treats $\nu_o(x_H)$ and $\nu_o'(x_H)$ as locally constant across the near-horizon turning region while solving the exact $3\times 3$ cubic \eqref{eq:cubic} and tracking the exact upper-half-plane analytic continuation. Full global 2D scattering-matrix calculations coupling the horizon turning points directly to the curvature $\nu_o''(x)$ of the Klein profile remain an open follow-up problem.
+\end{remark}
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=\linewidth]{figures/fig3_odd_elasticity_and_horizon.pdf}
+\caption{(a)~Three-phase non-reciprocal odd elasticity on $\K^2$ ($B=2.0$, $\mu=1.0$): uniform bulk $\mathrm{EP}_2$ ($B/2=1$, dashed slate), undamped $m=1$ sub-EP seam-gradient onset ($K^o_{\mathrm{seam}}=0.2054$, amber), damped $\gamma=0.40$ onset ($1.0147$, teal dash-dot), and high-$k$ active bulk engine ($K^o_0>B/2$, rust). Inset: spatial mode density at $K^o_0=1.65$ showing $94.48\%$ bulk confinement outside the mandatory EP double-walls $x_{\mathrm{EP}}^\pm=3.513,8.487$. (b)~Tabletop chiral acoustic horizon: 1D $k_y=0$ parity symmetry and UV cutoff $\omega_{\max}=1.2057$ vs.\ exact $3\times 3$ cubic 2D oblique Cauchy-contour WKB on the Klein flank $x_H=L_x/4$ ($k_y=\pm 0.40$), yielding $N(+k_y)/N(-k_y)=1.38\times$ at $\omega=0.45$ (markers) while $k_y=\pm 1.50$ is strictly closed and no acoustic ergoregion exists.}
+\label{fig:el_hor}
+\end{figure}
+
+\clearpage
+\heading{7 \quad Scope, limitations, reproducibility, and provenance}
+
+\subhead{Experimental realizations without 3D self-intersection}
+Realizing real-space Klein-bottle continuum mechanics in the laboratory does not require embedding $\K^2$ without self-intersection in $\R^3$. Because the flat Klein bottle is defined purely by the planar rectangle $[0,L_x]\times[0,L_y]$ with periodic top/bottom boundaries and orientation-reversing left/right identification $G_x$, three existing condensed-matter platforms can implement \eqref{eq:deck} directly on a planar sheet using cross-wired feedback links or twisted acoustic ducts:
+\begin{enumerate}
+\item \emph{Gyroscopic and chiral active metafluids} [5,10], where spinning colloids or coupled microfluidic resonators realize tunable $(f,\nu_o)$ and reversed-polarity boundary channels implement $G_x$.
+\item \emph{Programmable robotic and piezoelectric odd-elastic metamaterials} [8,9,10], where active hinges realize local non-reciprocal shear $K^o(x)$ with sign reversal enforced by twisted boundary wiring.
+\item \emph{Rotating shallow-water tanks and transonic acoustic waveguide arrays} [4,6,15], where non-local electro-acoustic boundary couplers realize the glide boundary condition on a flat channel.
+\end{enumerate}
+
+\subhead{Four explicit scope boundaries}
+To maintain complete precision regarding what our results do and do not establish, we highlight four explicit boundaries:
+\begin{enumerate}
+\item \emph{Critical-layer continuum vs.\ discrete seam modes (Section~3):} At every seam where $\nu_o(x)$ crosses zero linearly, finite-$K$ Galerkin spectra contain grid-sensitive critical-layer continuum artifacts alongside converged discrete chiral states; quantitative mode counting therefore requires an explicit convergence filter ($\mathrm{tail\_frac}<10^{-2}$, verified across an $8$-decade gap: $\le 4.32\times 10^{-9}$ vs.\ $0.4538\text{--}0.4821$).
+\item \emph{Finite-gap residual scattering (Section~4):} Unpaired chiral protection suppresses barrier reflection by $115.3\times$ ($R=0.38\%$) rather than identically zero, because sharp obstacles weakly scatter finite-width packets into bulk Poincar\'e modes above the gap $f_0=3.0$.
+\item \emph{Damping and non-uniqueness of gradient coupling (Section~5):} The $4.87\times$ sub-EP odd-elastic threshold reduction ($0.20538$ vs.\ $B/2=1$) is an undamped ($\gamma=0$), $m=1$ effect suppressed to $1.0147$ at $\gamma=0.40$; locally, an artificially modulated twin-seam $\T^2$ exhibits the same gradient mechanism, whereas $w_1(\K^2)\neq 0$ makes spatial variation and the super-EP passive seam corridor topologically mandatory.
+\item \emph{Local-gradient WKB horizon (Section~6):} The $1.38\times$ oblique flux asymmetry at $x_H=L_x/4$, $k_y=\pm 0.40$, $\omega=0.45$ holds under the local-gradient WKB approximation on the exact $3\times 3$ cubic dispersion, alongside exact zero 1D birefringence, closed $k_y=\pm 1.50$ windows, and the absence of any propagating acoustic ergoregion.
+\end{enumerate}
+
+\subhead{Automated verification and reproducibility}
+Every theorem, table, assertion, strict RFC-8259 JSON archive, and vector figure is regenerated deterministically with zero warnings via \alg{\small python -W default klein\_odd\_viscosity.py} (Python~3.9+, \alg{numpy}, \alg{scipy}, \alg{matplotlib}). It writes \alg{\small klein\_odd\_viscosity\_results.json} and three vector PDFs (plus $300$-DPI PNGs) in \alg{figures/}:
+\begin{itemize}
+\item \alg{\small fig1\_spectral\_waveguide.pdf} --- $\K^2_V$ dispersion, anomalous BEC, and M\"obius $\K^2_H$;
+\item \alg{\small fig2\_obstacle\_scattering.pdf} --- 2D RK4 barrier scattering vs.\ refractive control;
+\item \alg{\small fig3\_odd\_elasticity\_and\_horizon.pdf} --- odd elasticity, EP walls, cubic WKB.
+\end{itemize}
+Table~\ref{tab:audit} summarizes the built-in assertions verified on every run.
+
+\begin{table}[htbp]
+\centering
+\footnotesize
+\setlength{\tabcolsep}{4.5pt}
+\begin{tabular}{@{}lllc@{}}
+\toprule
+\textbf{Module} & \textbf{Verified invariant / physical check} & \textbf{Measured value} & \textbf{Status} \\
+\midrule
+1 (Spectral) & Bulk Chern $C_+$ ($f_0\nu_0>0$ / $<0$) & err $3.68\times 10^{-12}$ / $6.80\times 10^{-9}$ & PASS \\
+1 (Spectral) & Glide $G_x$ / reflection $\RR_y$ commutators & $0.00\times 10^0$ / $3.06\times 10^{-15}$ & PASS \\
+1 (Spectral) & Gap modes ($\T^2$ / $\K^2_V$ / $\T^2_{\mathrm{2\text{-}seam}}$) & $0$ / $12$ ($+12$) / $24$ ($0$) & PASS \\
+1 (Spectral) & Horizontal M\"obius $\K^2_H$ K / Y split & $4$ integer / $5$ half-integer & PASS \\
+2 (RK4 2D) & Energy drift ($\K^2_V$ / control) & $4.29\times 10^{-9}$ / $2.09\times 10^{-8}$ & PASS \\
+2 (RK4 2D) & Glide equivariance $G_x$ ($740$ steps) & $5.88\times 10^{-15}$ & PASS \\
+2 (RK4 2D) & Backscatter ratio ($R_{\mathrm{ctrl}}/R_{\K^2}$, flux) & $115.3\times$ ($27.0\times$) & PASS \\
+3 (Odd el.) & Bulk $\mathrm{EP}_2$ / Hopf err / $G_x$ comm. & $1.0000$ / $6.66\times 10^{-16}$ / $0.00\times 10^0$ & PASS \\
+3 (Odd el.) & Sub-EP / damped onset / bulk frac. & $0.20538$ / $1.0147$ / $94.48\%$ & PASS \\
+4 (Horizon) & 1D parity / Unruh err / path err & $0.0$ / $8.55\times 10^{-15}$ / $1.07\times 10^{-14}$ & PASS \\
+4 (Horizon) & $k_y=\pm 0.40$ flux ratio; $k_y=\pm 1.50$ & $1.3813\times$; strictly closed & PASS \\
+\bottomrule
+\end{tabular}
+\caption{End-to-end automated assertion summary enforced in \alg{klein\_odd\_viscosity.py}.}
+\label{tab:audit}
+\end{table}
+
+\subhead{Priority screen and provenance (AI use disclosure)}
+A literature screen through December~2026---covering spectral geometry [1,2], odd viscosity and odd elasticity [3,5,8,9,10], equatorial anomalous bulk--edge correspondence [4,6,7], momentum-space Brillouin Klein-bottle insulators and exceptional points [11--14], and dispersive analog Hawking radiation [15--17]---found no prior work combining the real-space Stiefel--Whitney obstruction on $\K^2$ with covariant odd-viscous unpaired waveguides, sub-EP odd-elastic double-walls, and exact $3\times 3$ cubic oblique acoustic horizons. This limited negative search cannot certify priority; pointers to any earlier work are welcome.
+
+This research draft was developed with AI assistance for symbolic verification, numerical code construction, primary-literature verification, and exposition. It has not yet undergone human peer review.
+
+\heading{References}
+{\footnotesize\setlength{\parskip}{2.1pt plus 0.4pt minus 0.4pt}
+\refentry{1}{M. Kac, \href{https://doi.org/10.1080/00029890.1966.11970915}{Can One Hear the Shape of a Drum?}, Amer.\ Math.\ Monthly 73 (1966), no.\ 4, 1--23.}
+\refentry{2}{C. Gordon, D. L. Webb, and S. Wolpert, \href{https://doi.org/10.1090/S0273-0979-1992-00289-6}{One cannot hear the shape of a drum}, Bull.\ Amer.\ Math.\ Soc.\ 27 (1992), no.\ 1, 134--138.}
+\refentry{3}{J. E. Avron, \href{https://arxiv.org/abs/physics/9712050}{Odd Viscosity}, J. Stat.\ Phys.\ 92 (1998), 543--557 (\texttt{arXiv:physics/9712050}).}
+\refentry{4}{P. Delplace, J. B. Marston, and A. Venaille, \href{https://doi.org/10.1126/science.aan8819}{Topological Origin of Equatorial Waves}, Science 358 (2017), no.\ 6366, 1075--1077 (\texttt{arXiv:1702.07583}).}
+\refentry{5}{A. Souslov, K. Dasbiswas, M. Fruchart, S. Vaikuntanathan, and V. Vitelli, \href{https://doi.org/10.1103/PhysRevLett.122.128001}{Topological waves in fluids with odd viscosity}, Phys.\ Rev.\ Lett.\ 122 (2019), 128001 (\texttt{arXiv:1802.09649}).}
+\refentry{6}{C. Tauber, P. Delplace, and A. Venaille, \href{https://doi.org/10.1017/jfm.2019.233}{A bulk-interface correspondence for equatorial waves}, J. Fluid Mech.\ 868 (2019), R2 (\texttt{arXiv:1812.05488}).}
+\refentry{7}{C. Tauber, P. Delplace, and A. Venaille, \href{https://doi.org/10.1103/PhysRevResearch.2.013147}{Anomalous bulk-edge correspondence in continuous media}, Phys.\ Rev.\ Research 2 (2020), 013147 (\texttt{arXiv:1902.10050}).}
+\refentry{8}{C. Scheibner, A. Souslov, D. Banerjee, P. Sur\'owka, W. T. M. Irvine, and V. Vitelli, \href{https://doi.org/10.1038/s41567-020-0795-y}{Odd elasticity}, Nature Physics 16 (2020), 475--480 (\texttt{arXiv:1902.07760}).}
+\refentry{9}{M. Fruchart, R. Hanai, P. B. Littlewood, and V. Vitelli, \href{https://doi.org/10.1038/s41586-021-03375-9}{Non-reciprocal phase transitions}, Nature 592 (2021), 363--369 (\texttt{arXiv:2003.13176}).}
+\refentry{10}{M. Fruchart, C. Scheibner, and V. Vitelli, \href{https://doi.org/10.1146/annurev-conmatphys-040821-125506}{Odd Viscosity and Odd Elasticity}, Annu.\ Rev.\ Condens.\ Matter Phys.\ 14 (2023), 471--510 (\texttt{arXiv:2207.00071}).}
+\refentry{11}{Z. Y. Chen, S. A. Yang, and Y. X. Zhao, \href{https://doi.org/10.1038/s41467-022-29953-7}{Brillouin Klein bottle from artificial gauge fields}, Nature Communications 13 (2022), 2215 (\texttt{arXiv:2204.12438}).}
+\refentry{12}{Y.-L. Tao, M. Yan, M. Peng, Q. Wei, Z. Cui, S. A. Yang, G. Chen, and Y. Xu, \href{https://doi.org/10.1103/PhysRevB.109.134107}{Higher-order Klein bottle topological insulator in three-dimensional acoustic crystals}, Phys.\ Rev.\ B 109 (2024), 134107 (\texttt{arXiv:2305.09174}).}
+\refentry{13}{Z. Zhu, L. Yang, J. Wu, Y. Meng, X. Xi, B. Yan, J. Chen, J. Lu, X. Huang, W. Deng, C. Shang, P. P. Shum, Y. Yang, H. Chen, G.-G. Liu, Z. Liu, and Z. Gao, \href{https://doi.org/10.1016/j.scib.2024.05.003}{Brillouin Klein space and half-turn space in three-dimensional acoustic crystals}, Science Bulletin 69 (2024), no.\ 13, 2050--2058 (\texttt{arXiv:2305.08450}).}
+\refentry{14}{W. Wang, Q. Zhang, K. Zhang, S. Tong, and C. Qiu, \href{https://doi.org/10.1038/s41467-026-76508-1}{Counterintuitive collision of exceptional points on nonorientable manifolds}, Nature Communications 17 (2026), 9638 (preprint title: \emph{Anomalous Collision of Exceptional Points on Nonorientable Manifolds}, \texttt{arXiv:2601.02442}).}
+\refentry{15}{W. G. Unruh, \href{https://doi.org/10.1103/PhysRevLett.46.1351}{Experimental Black-Hole Evaporation?}, Phys.\ Rev.\ Lett.\ 46 (1981), no.\ 21, 1351--1353.}
+\refentry{16}{S. Corley and T. Jacobson, \href{https://doi.org/10.1103/PhysRevD.54.1568}{Hawking spectrum and high frequency dispersion}, Phys.\ Rev.\ D 54 (1996), 1568--1586 (\texttt{arXiv:hep-th/9601073}).}
+\refentry{17}{A. Coutant, R. Parentani, and S. Finazzi, \href{https://doi.org/10.1103/PhysRevD.85.024021}{Black hole radiation with short distance dispersion, an analytical S-matrix approach}, Phys.\ Rev.\ D 85 (2012), 024021, Appendix~C (\texttt{arXiv:1108.1821}).}
+}
+\end{document}

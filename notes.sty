@@ -1,0 +1,40 @@
+\NeedsTeXFormat{LaTeX2e}
+\ProvidesPackage{notes}[2026/12/21 Mathematical physics preprint]
+\usepackage[margin=25mm,top=24mm,bottom=24mm,headheight=15pt]{geometry}
+\usepackage{amsmath,amsthm,amssymb,mathtools,booktabs,array,graphicx,xcolor}
+\usepackage{microtype,fancyhdr,enumitem}
+\definecolor{ink}{HTML}{102B40}
+\definecolor{teal}{HTML}{00665D}
+\definecolor{grey}{HTML}{476175}
+\definecolor{fog}{HTML}{F2F6F8}
+\definecolor{rust}{HTML}{A23C19}
+\usepackage[colorlinks=true,linkcolor=teal,citecolor=teal,urlcolor=teal]{hyperref}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{5pt plus 1pt minus 1pt}
+\setlength{\abovedisplayskip}{6pt}
+\setlength{\belowdisplayskip}{6pt}
+\setlist{nosep,leftmargin=*}
+\emergencystretch=1.7em
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}{Lemma}
+\newtheorem{prop}{Proposition}
+\newtheorem{cor}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{remark}{Remark}
+\renewcommand{\proofname}{\textnormal{\textbf{Proof}}}
+\newcommand{\heading}[1]{\par\medskip{\sffamily\bfseries\Large\color{ink}#1\par}\nobreak\smallskip\nobreak}
+\newcommand{\subhead}[1]{\par\smallskip{\sffamily\bfseries\color{teal}#1\par}\nobreak}
+\newcommand{\worktitle}[2]{{\sffamily\bfseries\color{ink}\LARGE #1\par}\vspace{2mm}{\color{grey}#2\par}\vspace{2mm}}
+\newcommand{\aside}[1]{\par\smallskip\begingroup\setlength{\fboxsep}{8pt}\noindent\colorbox{fog}{\parbox{\dimexpr\linewidth-2\fboxsep\relax}{\color{ink}#1}}\par\endgroup\smallskip}
+\newcommand{\subcaption}[1]{{\small\color{grey}#1\par}}
+\newcommand{\fig}[2]{\par\smallskip\includegraphics[width=\linewidth]{figures/#1.pdf}\par\vspace{-2pt}\subcaption{#2}\smallskip}
+\newcommand{\alg}[1]{\texttt{#1}}
+\newcommand{\refentry}[2]{\par\noindent\hangindent=6mm\hangafter=1\textcolor{teal}{\textbf{[#1]}}\enspace #2\par}
+\pagestyle{fancy}
+\fancyhf{}
+\renewcommand{\headrulewidth}{0.4pt}
+\fancyhead[L]{\sffamily\small\color{teal}\bfseries MATHEMATICAL PHYSICS}
+\fancyhead[R]{\small\sffamily\color{grey}\shorttitle}
+\fancyfoot[L]{\sffamily\small\color{grey}Research notes \quad / \quad December 2026}
+\fancyfoot[R]{\sffamily\small\color{grey}\thepage}
+\raggedbottom

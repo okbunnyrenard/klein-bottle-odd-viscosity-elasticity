@@ -1,0 +1,27 @@
+{
+  "upload_type": "publication",
+  "publication_type": "preprint",
+  "title": "Can One Hear a Klein Bottle? Stiefel-Whitney Obstruction, Boundaryless Chiral Waveguides, Sub-EP Odd Elasticity, and Chiral Acoustic Horizons",
+  "description": "Research preprint analyzing active chiral fluids, non-reciprocal odd-elastic solids, and dispersive transonic acoustics on the real-space flat Klein bottle K^2 (w_1(K^2) != 0) compared against equal-area flat tori T^2. Proves three main results backed by Nyquist-free Galerkin spectral solvers, 2D pseudospectral RK4 wave-packet scattering, and complex-contour WKB quadrature: (1) Pseudoscalar transport moduli (odd viscosity nu_o, Coriolis parameter f, odd shear modulus K^o) are sections of the orientation line bundle O_Sigma, forcing sign reversal along a Poincare-dual 1-cycle PD(w_1) while the covariant stress divergence preserves exact Hermiticity (H^dagger = H) and generates the diagonal drift -k_y nu_o'(x) I_2. This produces 12 converged unpaired unidirectional gap modes on single-seam K^2_V (net chirality +12) vs. 0 on uniform T^2 and 24 paired modes (+12/-12) on twin-seam T^2, realizes anomalous bulk-edge correspondence (Delta C_+ = 4 vs. 0), splits integer Kelvin from half-integer Yanai pi-flux modes on horizontal Mobius seams K^2_H, and achieves 115.3x backscatter energy suppression (T = 99.62%, R = 0.38%) against a 75% sound-speed barrier relative to a refractive waveguide control. (2) Non-reciprocal odd elasticity on K^2 exhibits a three-phase diagram with a passive sanctuary, an undamped m=1 sub-EP seam-gradient PT-breaking onset at K^o_seam = 0.20538 (4.87x below bulk EP2 B/2 = 1.0, suppressed to 1.0147 under damping gamma = 0.40), and super-EP active bulk engines confined outside mandatory EP double-walls (94.48% bulk energy at K^o_0 = 1.65). (3) On the exact 3x3 cubic dispersive horizon at the self-consistent Klein flank x_H = L_x/4, 1D (k_y = 0) Hawking emission has exact zero parity asymmetry, high-k_y = +/-1.50 windows close completely, and no propagating acoustic ergoregion exists (flank gradient is 1.22% of the 3.0370 c_s threshold), while the open oblique window k_y = +/-0.40 yields a 1.38x chiral Hawking flux asymmetry at omega = 0.45 via Coutant-Parentani-Finazzi upper-half-plane Cauchy-contour WKB. Cleanly contrasts real-space non-orientable PDEs with momentum-space Brillouin Klein-bottle crystals and exceptional points. Provenance and AI use: developed with AI assistance for symbolic verification, numerical code construction, literature verification, and exposition; not yet human peer-reviewed.",
+  "creators": [
+    {
+      "name": "okbunnyrenard"
+    }
+  ],
+  "license": "cc-by-4.0",
+  "access_right": "open",
+  "language": "eng",
+  "keywords": [
+    "odd viscosity",
+    "odd elasticity",
+    "Klein bottle",
+    "Stiefel-Whitney class",
+    "chiral waveguides",
+    "anomalous bulk-edge correspondence",
+    "exceptional points",
+    "non-Hermitian elasticity",
+    "analog gravity",
+    "acoustic horizons"
+  ],
+  "notes": "Research draft (December 2026), not yet human peer-reviewed. Manuscript, LaTeX source, PDF, figures, JSON archive, and documentation are licensed under CC BY 4.0; klein_odd_viscosity.py is licensed under MIT."
+}
